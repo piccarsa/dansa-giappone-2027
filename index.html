@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viaggio in Giappone 2027</title>
+<meta name="claude:search" content="Piano di viaggio interattivo di 18 giorni in Giappone per due persone da Roma, 29 settembre – 16 ottobre 2027. Menu di navigazione fisso, itinerario giorno per giorno, attrazioni per città, voli, alloggi, trasporti, budget in euro e yen con tag effettivo o stimato e scadenze con conto alla rovescia. Pagina di pianificazione viaggio, simile a un'agenda di viaggio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Direzione: indaco profondo con rosso vermiglio, un colore per città; menu laterale fisso (cassetto su telefono), una sezione per volta. */
+:root{
+  --bg:#f2f4f8; --card:#ffffff; --ink:#152038; --muted:#56627d; --line:#dbe0ea; --soft:#e9edf5;
+  --accent:#d3402a; --accent-ink:#ffffff; --indigo:#1d2c52;
+  --tokyo:#3558b5; --hakone:#1b8569; --kyoto:#cf432b; --osaka:#b8800a; --volo:#6b7590;
+  --good:#146c46; --good-bg:#dcf2e6; --warn:#8a5a00; --warn-bg:#fdf0cf; --info:#2f4a8a; --info-bg:#e2e9fa; --bad:#a3281a; --bad-bg:#fbe3df;
+  --shadow:0 1px 2px rgba(21,32,56,.06),0 4px 16px rgba(21,32,56,.05);
+  --display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1526; --card:#162038; --ink:#e7ecf7; --muted:#9ca8c4; --line:#27334f; --soft:#1d2845;
+    --accent:#ff7a63; --accent-ink:#1a0d0a; --indigo:#0a1020;
+    --tokyo:#86a6ff; --hakone:#4ccaa6; --kyoto:#ff8670; --osaka:#f0b84a; --volo:#97a3bf;
+    --good:#7fe0ae; --good-bg:#12392a; --warn:#f3c969; --warn-bg:#3a2d0c; --info:#a9bdf5; --info-bg:#1f2c52; --bad:#ff9d8e; --bad-bg:#43201b;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#0e1526; --card:#162038; --ink:#e7ecf7; --muted:#9ca8c4; --line:#27334f; --soft:#1d2845;
+    --accent:#ff7a63; --accent-ink:#1a0d0a; --indigo:#0a1020;
+    --tokyo:#86a6ff; --hakone:#4ccaa6; --kyoto:#ff8670; --osaka:#f0b84a; --volo:#97a3bf;
+    --good:#7fe0ae; --good-bg:#12392a; --warn:#f3c969; --warn-bg:#3a2d0c; --info:#a9bdf5; --info-bg:#1f2c52; --bad:#ff9d8e; --bad-bg:#43201b;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+a{color:var(--info);text-underline-offset:2px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.2;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem)}
+h2{font-size:1.35rem;margin:2rem 0 .8rem}
+h3{font-size:1.1rem}
+p{margin:0 0 .8rem;max-width:68ch}
+.num{font-variant-numeric:tabular-nums}
+
+/* layout */
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--indigo);color:#e9eefc;padding:22px 16px 24px;display:flex;flex-direction:column;gap:6px}
+.brand{padding:0 8px 14px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:8px}
+.brand .jp{font-family:var(--display);font-size:1.5rem;color:#fff;line-height:1.1}
+.brand .sub{font-size:.8rem;color:#b9c4e4;margin-top:6px}
+.brand .sun{display:inline-block;width:.9em;height:.9em;border-radius:50%;background:var(--accent);margin-right:.45em;vertical-align:-.05em}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#d6def5;text-decoration:none;font-weight:500;font-size:.96rem;min-height:44px}
+.nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav a[aria-current="page"],.nav a.on{background:rgba(255,255,255,.14);color:#fff}
+.nav .ic{width:22px;text-align:center;opacity:.9;font-size:1rem}
+.nav .badge{margin-left:auto;background:var(--accent);color:var(--accent-ink);font-size:.72rem;font-weight:700;border-radius:99px;padding:1px 8px}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:2px 6px 10px 38px}
+.days a{min-height:0;height:34px;padding:0;justify-content:center;font-size:.8rem;border-radius:8px;font-variant-numeric:tabular-nums;border-bottom:3px solid var(--c,#8a95b3);background:rgba(255,255,255,.06)}
+.side-foot{margin-top:auto;padding:14px 10px 0;font-size:.8rem;color:#b9c4e4;border-top:1px solid rgba(255,255,255,.14)}
+.side-foot b{color:#fff;font-size:1.15rem;font-family:var(--display)}
+.topbar{display:none}
+main{padding:32px clamp(16px,4vw,48px) 80px;max-width:1000px;width:100%}
+.view{animation:in .25s ease-out}
+@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}html{scroll-behavior:auto}}
+
+@media (max-width:860px){
+  .app{display:block}
+  .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:30;background:var(--indigo);color:#fff;padding:10px 14px;min-height:56px}
+  .topbar .t{font-family:var(--display);font-size:1.1rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .menu-btn{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:10px;min-width:44px;height:44px;font:inherit;font-weight:700;cursor:pointer;padding:0 14px}
+  .side{position:fixed;inset:0 20% 0 0;width:min(320px,86vw);height:100%;z-index:40;transform:translateX(-102%);transition:transform .22s ease;box-shadow:0 0 40px rgba(0,0,0,.4)}
+  .side.open{transform:none}
+  .scrim{position:fixed;inset:0;background:rgba(5,10,25,.5);z-index:35;display:none}
+  .scrim.open{display:block}
+  main{padding-top:20px}
+}
+@media (min-width:861px){.scrim{display:none!important}}
+@media (prefers-reduced-motion:reduce){.side{transition:none}}
+
+/* shared pieces */
+.lead{font-size:1.08rem;color:var(--muted);margin-top:.6rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:2px 8px;white-space:nowrap;line-height:1.5}
+.t-eff{background:var(--good-bg);color:var(--good)}
+.t-sti{background:var(--warn-bg);color:var(--warn)}
+.t-todo{background:var(--info-bg);color:var(--info)}
+.t-done{background:var(--good-bg);color:var(--good)}
+.t-alt{background:var(--soft);color:var(--muted)}
+.t-kind{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.t-book{background:var(--bad-bg);color:var(--bad)}
+.t-city{background:color-mix(in srgb,var(--c) 16%,var(--card));color:var(--c)}
+.callout{display:flex;gap:12px;border-radius:12px;padding:12px 14px;margin:14px 0;border-left:5px solid var(--warn);background:var(--warn-bg);color:var(--ink)}
+.callout.info{border-color:var(--info);background:var(--info-bg)}
+.callout.bad{border-color:var(--bad);background:var(--bad-bg)}
+.callout .ci{font-weight:700;font-size:1.1rem;line-height:1.4}
+.callout p{margin:0}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pagehead{margin-bottom:22px}
+.pagehead .eyebrow{margin-bottom:6px}
+.k{display:flex;flex-direction:column;gap:2px}
+.k .l{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.k .v{font-family:var(--display);font-size:1.45rem;font-weight:700;line-height:1.2}
+.k .s{font-size:.88rem;color:var(--muted)}
+.amt{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sep{height:1px;background:var(--line);margin:16px 0;border:0}
+
+/* details */
+details{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:0}
+details+details{margin-top:10px}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:center;min-height:52px;border-radius:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
+details[open]>summary::after{transform:rotate(-135deg)}
+details[open]>summary{border-bottom:1px solid var(--line);border-bottom-left-radius:0;border-bottom-right-radius:0}
+.dbody{padding:14px 16px 16px}
+.sum-main{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.sum-title{font-weight:700;overflow-wrap:anywhere}
+.sum-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.citygroup{border-left:6px solid var(--c);}
+.citygroup>summary .sum-title{font-family:var(--display);font-size:1.15rem}
+.citygroup .dbody{padding:12px}
+.attr{border-radius:12px}
+.attr>summary{min-height:48px}
+.drow{display:grid;grid-template-columns:130px 1fr;gap:4px 14px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.drow:last-child{border-bottom:0}
+.drow dt{font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.drow dd{margin:0;overflow-wrap:anywhere}
+dl{margin:0}
+@media (max-width:520px){.drow{grid-template-columns:1fr;gap:2px}}
+
+/* filter chips */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font:inherit;font-size:.9rem;font-weight:500;cursor:pointer;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}}
+
+/* hero */
+.hero{background:linear-gradient(135deg,var(--indigo),#2a3f78);color:#fff;border-radius:22px;padding:clamp(20px,4vw,34px);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--accent);opacity:.9}
+.hero>*{position:relative;z-index:1}
+.hero .eyebrow{color:#c4cff0}
+.hero h1{color:#fff;max-width:14ch}
+.hero p{color:#dbe3fa}
+.count{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.count div{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 16px;min-width:84px;backdrop-filter:blur(2px)}
+.count b{display:block;font-family:var(--display);font-size:1.9rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.count span{font-size:.78rem;color:#c4cff0;text-transform:uppercase;letter-spacing:.06em}
+.route{display:flex;border-radius:12px;overflow:hidden;margin:12px 0 6px;height:48px}
+.route a{display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;text-decoration:none;font-size:.78rem;font-weight:700;line-height:1.2;background:var(--c);min-width:0;padding:0 2px;text-align:center}
+.route a b{font-size:.95rem}
+.route a:hover{filter:brightness(1.12);color:#fff}
+:root[data-theme="dark"] .route a,:root[data-theme="dark"] .daybar a{color:#0b1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .route a,:root:not([data-theme="light"]) .daybar a{color:#0b1220}}
+.route-legend{font-size:.85rem;color:var(--muted)}
+.menu-card{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);transition:transform .12s,box-shadow .12s}
+.menu-card:hover{transform:translateY(-2px);color:var(--ink)}
+.menu-card .mt{font-family:var(--display);font-size:1.1rem;font-weight:700}
+.menu-card .md{font-size:.9rem;color:var(--muted)}
+.stripe{border-top:5px solid var(--c,var(--line))}
+
+/* open points */
+.topic{margin-top:12px}
+.topic .sum-title{font-size:1.05rem}
+.prog{margin-left:auto;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.todo li{display:flex;gap:12px;padding:9px 2px;border-bottom:1px dashed var(--line);align-items:flex-start}
+.todo li:last-child{border-bottom:0}
+.box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--muted);margin-top:1px;display:grid;place-items:center;font-size:.8rem;font-weight:700;color:transparent}
+.todo li.done .box{background:var(--good);border-color:var(--good);color:#fff}
+:root[data-theme="dark"] .todo li.done .box{color:#0b1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .todo li.done .box{color:#0b1220}}
+.todo li.done span.tx{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 50%,transparent)}
+.todo.plain li{padding-left:0}
+.todo.plain .box{display:none}
+
+/* flights */
+.leg{display:grid;gap:12px}
+.legrow{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.apt{display:flex;flex-direction:column}
+.apt b{font-family:var(--display);font-size:2rem;line-height:1}
+.apt span{font-size:.88rem;color:var(--muted)}
+.apt.r{text-align:right}
+.line{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:96px;font-size:.8rem;color:var(--muted);text-align:center}
+.line i{display:block;width:100%;height:2px;background:repeating-linear-gradient(90deg,var(--muted) 0 6px,transparent 6px 10px);position:relative}
+.line i::before,.line i::after{content:"";position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.line i::before{left:0}.line i::after{right:0}
+.line .st{color:var(--accent);font-weight:700}
+.plane{font-size:1.3rem}
+@media (max-width:520px){.apt b{font-size:1.5rem}.line{min-width:70px}}
+
+/* lodging, rows */
+.rows{display:flex;flex-direction:column}
+.rrow{display:flex;gap:6px 16px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;padding:10px 0;border-bottom:1px dashed var(--line)}
+.rrow:last-child{border-bottom:0}
+.rrow .rl{flex:1 1 200px;min-width:0}
+.rrow .rl small{display:block;color:var(--muted);font-size:.85rem}
+.rrow .ra{text-align:right;margin-left:auto}
+.rrow .ra small{display:block;color:var(--muted);font-size:.85rem}
+.rrow.total{font-weight:700;border-top:2px solid var(--line);border-bottom:0}
+.stay .nights{font-family:var(--display);font-size:2.2rem;line-height:1;color:var(--c)}
+.stay{display:flex;gap:16px;align-items:flex-start}
+.stay .body{flex:1;min-width:0}
+.stay h3{margin-bottom:2px}
+.stay .meta{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.stay .nbox{text-align:center;flex:none;width:58px}
+.stay .nbox small{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* itinerary list */
+.dayrow{display:grid;grid-template-columns:62px 1fr;gap:0 14px;text-decoration:none;color:var(--ink);padding:12px 14px;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;background:var(--card);align-items:center}
+.dayrow+.dayrow{margin-top:9px}
+.dayrow:hover{border-color:var(--c);color:var(--ink);box-shadow:var(--shadow)}
+.dayrow .dn{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.dayrow .dn b{font-family:var(--display);font-size:1.5rem;color:var(--c)}
+.dayrow .dn span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dayrow .dm{min-width:0}
+.dayrow .dm .tt{font-weight:700}
+.dayrow .dm .pp{font-size:.92rem;color:var(--muted)}
+.daybar{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity;margin:0 0 6px}
+.daybar a{flex:none;scroll-snap-align:start;min-width:48px;height:44px;display:grid;place-items:center;border-radius:10px;background:var(--c);color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;font-variant-numeric:tabular-nums;opacity:.55}
+.daybar a.on{opacity:1;outline:3px solid var(--ink);outline-offset:1px}
+.daybar a:hover{opacity:1;color:#fff}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.attlink{display:inline-flex;gap:6px;align-items:center;min-height:40px;padding:0 12px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:500;border:1px solid color-mix(in srgb,var(--c) 35%,var(--line))}
+.attlink:hover{color:var(--ink);border-color:var(--c)}
+.dayhead{border-radius:20px;padding:22px;background:color-mix(in srgb,var(--c) 14%,var(--card));border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));margin-bottom:8px}
+.dayhead .big{font-family:var(--display);font-size:3.4rem;line-height:1;color:var(--c);font-weight:700}
+.dayhead .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+
+/* budget */
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.kpi{padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c,var(--ink))}
+.kpi .v{font-family:var(--display);font-size:1.5rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi .y{font-size:.95rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.kpi .l{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.stack{display:flex;height:22px;border-radius:99px;overflow:hidden;background:var(--soft);margin:10px 0 8px}
+.stack i{display:block;height:100%;background:var(--c)}
+.stack i+i{margin-left:2px}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+.cost-sum .cs-t{font-weight:700}
+.cost-sum .cs-a{margin-left:auto;text-align:right;line-height:1.3}
+.cost-sum .cs-a small{display:block;color:var(--muted);font-weight:400}
+.cost-sum{gap:10px}
+.cost-sum::after{margin-left:6px}
+@media (max-width:560px){.cost-sum{flex-wrap:wrap}.cost-sum .cs-a{order:3;flex-basis:100%;text-align:left;margin-left:0}.cost-sum::after{margin-left:auto}}
+
+/* deadlines */
+.dl-item{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.dl-item:last-child{border-bottom:0}
+.dl-date{text-align:center;border-radius:12px;background:var(--soft);padding:8px 4px;line-height:1.1;align-self:start}
+.dl-date b{display:block;font-family:var(--display);font-size:1.5rem}
+.dl-date span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dl-item.urgent .dl-date{background:var(--bad-bg);color:var(--bad)}
+.dl-item.done .dl-date{background:var(--good-bg);color:var(--good)}
+.dl-body .tt{font-weight:700}
+.dl-body .why{color:var(--muted);font-size:.93rem}
+.dl-body .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:.85rem;color:var(--muted)}
+.fl{display:block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.inp{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:1.1rem;padding:0 14px;font-variant-numeric:tabular-nums}
+.inp.big{font-size:1.5rem;font-family:var(--display);min-height:60px}
+.inrow{display:flex;gap:10px;flex-wrap:wrap}
+.inrow .inp{flex:1 1 140px;width:auto}
+.rsum{margin-top:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rerr{color:var(--bad);font-weight:700;min-height:0}
+.conv{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end}
+.arrows{font-size:1.5rem;color:var(--accent);padding-bottom:14px}
+@media (max-width:520px){.conv{grid-template-columns:1fr}.arrows{display:none}}
+.mapwrap svg{width:100%;height:auto;display:block;border-radius:12px}.mapwrap svg a{cursor:pointer}.mapwrap svg a:focus-visible circle{stroke:var(--accent)}
+.allergy{border:3px solid var(--bad);border-radius:16px;padding:18px;background:var(--card)}
+.allergy .ja{font-size:1.2rem;line-height:2;margin:0;font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif}
+.allergy .tr{margin:0;color:var(--muted);font-size:.95rem}
+footer.note{margin-top:40px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="scrim" id="scrim"></div>
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="side">Menu</button>
+    <div class="t" id="topTitle">Giappone 2027</div>
+  </header>
+  <aside class="side" id="side" aria-label="Menu del piano">
+    <div class="brand">
+      <div class="jp"><span class="sun"></span>Giappone 2027</div>
+      <div class="sub">29 set – 16 ott · 2 adulti da Roma</div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot" id="sideFoot"></div>
+  </aside>
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<script>
+/* ============ DATI (dal piano nel documento, aggiornato al 12/12/2026) ============ */
+var CITY={
+  tokyo:{n:"Tokyo",c:"var(--tokyo)"}, hakone:{n:"Hakone",c:"var(--hakone)"},
+  kyoto:{n:"Kyoto",c:"var(--kyoto)"}, osaka:{n:"Osaka",c:"var(--osaka)"}, hiroshima:{n:"Hiroshima",c:"var(--hakone)"}, volo:{n:"In volo",c:"var(--volo)"}
+};
+var MAPS="https://www.google.com/maps/search/?api=1&query=";
+
+var DAYS=[
+ {n:0,d:"29/09",w:"Mercoledì",city:"volo",tab:"Partenza",sleep:"In volo",plan:"Partenza da Fiumicino alle 20:00 (Turkish Airlines, scalo a Istanbul).",todo:["Check-in online e controllo bagagli (2 da 23 kg a testa)","SIM fisiche (una per telefono), Visit Japan Web e yen in contanti pronti (scadenza 25/09)"]},
+ {n:1,d:"30/09",w:"Giovedì",city:"tokyo",tab:"Arrivo",sleep:"Tokyo (Asakusa o Ueno), prima delle 4 notti",plan:"Arrivo a Haneda alle 19:20, treno per l'hotel (Keikyu / Toei diretto ad Asakusa, ~600 ¥), cena leggera e a letto.",todo:["Alloggio di Tokyo prenotato","Carta IC (Suica, PASMO o ICOCA) per muoversi subito"]},
+ {n:2,d:"01/10",w:"Venerdì",city:"tokyo",tab:"Tokyo",sleep:"Tokyo",plan:"Asakusa e Senso-ji, parco di Ueno, Akihabara.",att:["senso","ueno","akiba"]},
+ {n:3,d:"02/10",w:"Sabato",city:"tokyo",tab:"Tokyo",sleep:"Tokyo",plan:"Santuario Meiji, Harajuku, incrocio di Shibuya, sera a Shinjuku.",att:["meiji","harajuku","shibuya","shinjuku"]},
+ {n:4,d:"03/10",w:"Domenica",city:"tokyo",tab:"Nikko",sleep:"Tokyo",plan:"Gita a Nikko (templi e cascate), in alternativa Kamakura. Treno Tobu da Asakusa, ~3.000 ¥ a persona andata e ritorno (stima).",att:["toshogu","kegon"],alt:["kotoku","tsurugaoka"],todo:["Decidere tra Nikko e Kamakura"]},
+ {n:5,d:"04/10",w:"Lunedì",city:"kyoto",tab:"A Kyoto",sleep:"Kyoto, prima delle 5 notti",plan:"Shinkansen da Tokyo a Kyoto (circa 2 ore e un quarto, Nozomi ~14.370 ¥ a persona), sera a Gion.",att:["gion"],todo:["Alloggio di Kyoto prenotato (entro 31/03/2027)","Biglietto shinkansen Tokyo-Kyoto prenotato (entro 07/09/2027)"]},
+ {n:6,d:"05/10",w:"Martedì",city:"kyoto",tab:"Kyoto",sleep:"Kyoto",plan:"Fushimi Inari all'alba, Kiyomizu-dera, vie di Sannenzaka.",att:["fushimi","kiyomizu","sannen"]},
+ {n:7,d:"06/10",w:"Mercoledì",city:"kyoto",tab:"Arashiyama",sleep:"Kyoto",plan:"Arashiyama (bambù, Tenryu-ji), Padiglione d'Oro.",att:["bambu","tenryu","kinkaku"]},
+ {n:8,d:"07/10",w:"Giovedì",city:"kyoto",tab:"Nara",sleep:"Kyoto",plan:"Gita a Nara: Todai-ji e parco dei cervi. JR Nara Line, ~1.500 ¥ a persona andata e ritorno (stima).",att:["todaiji","naraparco"]},
+ {n:9,d:"08/10",w:"Venerdì",city:"kyoto",tab:"Kyoto",sleep:"Kyoto",plan:"Padiglione d'Argento, Sentiero del Filosofo, mercato Nishiki. Ultima sera a Kyoto.",att:["ginkaku","filosofo","nishiki"],warn:"Da domani inizia il weekend lungo per la festa di lunedì 11/10: Kyoto e i treni saranno più affollati."},
+ {n:10,d:"09/10",w:"Sabato",city:"hiroshima",tab:"A Hiroshima",sleep:"Hiroshima, prima delle 2 notti",plan:"Shinkansen da Kyoto a Hiroshima (circa 1 ora e 40, ~11.000 ¥ a persona, stima), poi Parco della Pace e Museo.",att:["hiroshima"],warn:"Weekend lungo per la festa nazionale di lunedì 11/10: treni più affollati, meglio prenotare il posto.",todo:["Alloggio di Hiroshima prenotato (entro 30/04/2027)","Biglietto shinkansen Kyoto-Hiroshima prenotato (entro 07/09/2027)"]},
+ {n:11,d:"10/10",w:"Domenica",city:"hiroshima",tab:"Miyajima",sleep:"Hiroshima",plan:"Gita a Miyajima: torii e santuario di Itsukushima, funivia sul Monte Misen se il tempo regge. Treno JR e traghetto, ~1.200 ¥ a persona andata e ritorno (stima).",att:["miyajima"],warn:"Miyajima è famosa per le ostriche: D è allergico a molluschi e crostacei, attenzione ai menu.",todo:["Controllare orari di marea e traghetto"]},
+ {n:12,d:"11/10",w:"Lunedì",city:"osaka",tab:"A Osaka",sleep:"Osaka (Namba o Umeda), prima delle 2 notti",plan:"Shinkansen da Hiroshima a Shin-Osaka (circa 1 ora e mezza, ~10.000 ¥ a persona, stima), sera a Dotonbori.",att:["doton"],warn:"È festa nazionale (Giornata dello sport): treni più affollati, prenotare il posto.",todo:["Biglietto shinkansen Hiroshima-Osaka prenotato (entro 07/09/2027)"]},
+ {n:13,d:"12/10",w:"Martedì",city:"osaka",tab:"Osaka",sleep:"Osaka",plan:"Castello di Osaka, mercato Kuromon, Shinsekai.",att:["osakajo","kuromon","shinsekai"]},
+ {n:14,d:"13/10",w:"Mercoledì",city:"tokyo",tab:"A Tokyo",sleep:"Tokyo (Hamamatsucho o Shinagawa), 2 notti",plan:"Shinkansen per Tokyo (Nozomi da Shin-Osaka, 12.980–14.700 ¥), pomeriggio libero.",todo:["Biglietto shinkansen con tariffa Hayatoku 21 (entro 07/09/2027)"]},
+ {n:15,d:"14/10",w:"Giovedì",city:"tokyo",tab:"Tokyo",sleep:"Tokyo",plan:"Quartieri rimasti fuori: Yanaka, Shimokitazawa, Odaiba.",att:["yanaka","shimokita","odaiba"]},
+ {n:16,d:"15/10",w:"Venerdì",city:"volo",tab:"Ripartenza",sleep:"In volo (decollo da Haneda alle 21:35)",plan:"Bagagli in deposito, ultimi acquisti, a Haneda entro le 19:00."},
+ {n:17,d:"16/10",w:"Sabato",city:"volo",tab:"Rientro",sleep:"A casa",plan:"Arrivo a Fiumicino alle 08:55. Il weekend lascia il tempo di smaltire il jet lag."}
+];
+
+var GROUPS=[
+ {id:"tokyo",city:"tokyo",title:"Tokyo"},
+ {id:"gite",city:"tokyo",title:"Gite da Tokyo: Nikko e Kamakura"},
+ {id:"hakone",city:"hakone",title:"Hakone"},
+ {id:"kyoto",city:"kyoto",title:"Kyoto"},
+ {id:"nara",city:"kyoto",title:"Nara"},
+ {id:"kinosaki",city:"kyoto",title:"Kinosaki Onsen (facoltativa)"},
+ {id:"osaka",city:"osaka",title:"Osaka"},
+ {id:"himeji",city:"osaka",title:"Himeji"},
+ {id:"hiro",city:"hiroshima",title:"Hiroshima e Miyajima"}
+];
+/* id, gruppo, nome, tipo, giorno, tag, orari, prezzi, [url,label]|null, sito-nota, query mappa, mappa-label, note, prenotare */
+var ATT=[
+ ["senso","tokyo","Senso-ji, Asakusa","tempio buddista",2,"","Aperto tutti i giorni; orari di ottobre da verificare. Le strade con i negozi (Nakamise) sono aperte circa dalle 10 alle 18.","Ingresso gratuito (da verificare).",["https://www.senso-ji.jp/english/","sito ufficiale"],"","Senso-ji+Asakusa+Tokyo","Senso-ji su Google Maps","Meglio all'alba o dopo le 17 per evitare la folla.",""],
+ ["ueno","tokyo","Parco di Ueno","parco con santuario e musei",2,"","Parco aperto tutto il giorno. I musei del parco di solito chiudono il lunedì: lun 04/10 chiusi, lun 11/10 aperti per la festa e chiusi mar 12/10 (da verificare).","Parco gratuito; musei circa 1.000 ¥ (6 €), da verificare.",null,"Sito da trovare: sito del parco.","Ueno+Park+Tokyo","Parco di Ueno su Google Maps","Il parco è una passeggiata di mezza giornata; i musei sono facoltativi.",""],
+ ["akiba","tokyo","Akihabara","quartiere",2,"","Negozi di norma dalle 10 alle 20, tutti i giorni (da verificare).","Libero.",null,"Nessun sito, quartiere libero.","Akihabara+Tokyo","Akihabara su Google Maps","Per gli acquisti tax free serve il passaporto.",""],
+ ["meiji","tokyo","Santuario Meiji","tempio shintoista",3,"","Dall'alba al tramonto; chiusura di ottobre da verificare.","Santuario gratuito; giardino interno circa 500 ¥ (3 €), da verificare.",["https://www.meijijingu.or.jp/en/","sito ufficiale"],"","Meiji+Jingu+Tokyo","Santuario Meiji su Google Maps","Il viale è lungo e di ghiaia; sab 02/10 possibili matrimoni shintoisti.",""],
+ ["harajuku","tokyo","Harajuku e Takeshita-dori","quartiere",3,"","Negozi circa dalle 10 alle 20 (da verificare).","Libero.",null,"Nessun sito, quartiere libero.","Takeshita+Street+Harajuku+Tokyo","Takeshita-dori su Google Maps","Il sabato è molto affollato.",""],
+ ["shibuya","tokyo","Incrocio di Shibuya","punto panoramico urbano",3,"","Sempre accessibile.","Gratuito.",null,"Nessun sito, luogo libero.","Shibuya+Crossing+Tokyo","Incrocio di Shibuya su Google Maps","Meglio di sera; le terrazze sugli edifici attorno sono a pagamento e facoltative.",""],
+ ["shinjuku","tokyo","Shinjuku di sera","quartiere",3,"","Locali aperti la sera; la terrazza panoramica gratuita del Palazzo del Governo ha orari e chiusure da verificare.","Libero; terrazza gratuita (da verificare).",null,"Sito da trovare: sito della terrazza.","Omoide+Yokocho+Shinjuku+Tokyo","Shinjuku su Google Maps","Omoide Yokocho ha locali minuscoli, portare contanti.",""],
+ ["yanaka","tokyo","Yanaka","quartiere storico",15,"","Negozi circa dalle 10 alle 18; alcuni chiusi mer o gio (gio 14/10 è il giorno previsto), da verificare.","Libero.",null,"Nessun sito, quartiere libero.","Yanaka+Ginza+Tokyo","Yanaka Ginza su Google Maps","Quartiere basso e tranquillo, buono per spuntini.",""],
+ ["shimokita","tokyo","Shimokitazawa","quartiere",15,"","Negozi circa dalle 11 alle 20 (da verificare).","Libero.",null,"Nessun sito, quartiere libero.","Shimokitazawa+Tokyo","Shimokitazawa su Google Maps","Negozi di abiti usati e caffè.",""],
+ ["odaiba","tokyo","Odaiba","isola artificiale con centri commerciali e parchi",15,"","Aperta tutti i giorni; orari dei singoli luoghi da verificare.","Libero; attrazioni a pagamento facoltative.",null,"Sito da trovare: sito turistico di Odaiba.","Odaiba+Tokyo","Odaiba su Google Maps","Si arriva con il treno senza conducente Yurikamome.",""],
+ ["toshogu","gite","Santuario Toshogu, Nikko","tempio shintoista UNESCO",4,"","Da aprile a ottobre di solito dalle 8:00 alle 17:00, tutti i giorni (da verificare).","Circa 1.600 ¥ (9 €) per il complesso, da verificare.",["https://toshogu.jp/english/","sito ufficiale"],"","Nikko+Toshogu+Shrine","Toshogu su Google Maps","Dom 03/10 è una domenica, treno e santuario più affollati; le foglie iniziano a cambiare colore.",""],
+ ["kegon","gite","Cascata Kegon e lago Chuzenji, Nikko","cascata e lago",4,"","Sempre accessibili; ascensore alla piattaforma con orari da verificare.","Vista dall'alto gratuita; ascensore circa 600 ¥ (3 €), da verificare.",null,"Sito da trovare: sito turistico di Nikko.","Kegon+Falls+Nikko","Cascata Kegon su Google Maps","Si sale in autobus dalla stazione di Nikko, tempo e costo da verificare.",""],
+ ["kotoku","gite","Grande Buddha (Kotoku-in), Kamakura","tempio buddista · alternativa",4,"alt","Aperto tutti i giorni, circa dalle 8:00 alle 17:00 (da verificare).","Circa 300 ¥ (2 €), da verificare.",["https://www.kotoku-in.jp/","sito ufficiale"],"","Kotoku-in+Kamakura","Kotoku-in su Google Maps","Si può entrare nella statua pagando una piccola cifra.",""],
+ ["tsurugaoka","gite","Tsurugaoka Hachimangu, Kamakura","tempio shintoista · alternativa",4,"alt","Recinto aperto tutto il giorno; orari degli edifici da verificare.","Ingresso gratuito (da verificare).",null,"Sito da trovare: sito ufficiale.","Tsurugaoka+Hachimangu+Kamakura","Tsurugaoka Hachimangu su Google Maps","Alternativa a Nikko se piove o per una gita più corta.",""],
+ ["funivia","hakone","Funivia di Hakone","funivia panoramica",null,"","Servizio di giorno, orari di ottobre da verificare; può essere sospesa per gas vulcanico o maltempo.","Tariffe dal 01/10/2025: solo andata da 1.500 a 2.000 ¥ (9–11 €) a persona, andata e ritorno da 2.500 a 3.000 ¥ (14–17 €), secondo la tratta.",["https://www.hakonenavi.jp/international/en/","sito di Hakone"],"","Hakone+Ropeway+Owakudani","Funivia di Hakone su Google Maps","Il Hakone Freepass copre funivia, battello e treni di zona; controllare ogni mattina lo stato del servizio.",""],
+ ["ashi","hakone","Battello sul lago Ashi","crociera sul lago",null,"","Corse di giorno, orari di ottobre da verificare.","Fino a 5.000 ¥ per un giorno nella tabella dei prezzi; costo del singolo tragitto non trovato (da verificare).",["https://www.hakonenavi.jp/international/en/","sito di Hakone"],"","Lake+Ashi+Hakone+Pirate+Ship","Lago Ashi su Google Maps","Dal lago si vede il Fuji solo con cielo limpido.",""],
+ ["onsen","hakone","Onsen del ryokan o bagno pubblico","terme",null,"","Orari del ryokan, in genere sera e mattina.","Compreso nel ryokan, oppure circa 1.500 ¥ (9 €) per un bagno pubblico (da verificare).",null,"Sito da trovare: sito del ryokan.","Hakone-Yumoto+Onsen","Hakone-Yumoto su Google Maps","Servono asciugamano, ciabatte e un sacchetto per i vestiti (spesso in prestito o in vendita); ci si lava prima di entrare, senza costume, e i tatuaggi grandi possono essere vietati.","con l'alloggio"],
+ ["gion","kyoto","Gion","quartiere storico",5,"","Sempre accessibile; di sera si vedono le maiko.","Libero.",null,"Nessun sito, quartiere libero.","Gion+Hanamikoji+Kyoto","Gion su Google Maps","Nelle viuzze private non si ferma e non si fotografa una maiko: ci sono multe.",""],
+ ["fushimi","kyoto","Fushimi Inari Taisha","tempio shintoista",6,"","Sempre aperto, nessun giorno di chiusura.","Gratuito.",["https://www.japan-guide.com/e/e3915.html","scheda di japan-guide"],"","Fushimi+Inari+Taisha+Kyoto","Fushimi Inari su Google Maps","Andare all'alba; salire fino in cima richiede circa 2 ore tra andata e ritorno.",""],
+ ["kiyomizu","kyoto","Kiyomizu-dera","tempio buddista UNESCO",6,"","Orari ordinari non trovati (di solito dal mattino presto al tardo pomeriggio); le aperture serali speciali sono in primavera e autunno, non a ottobre (da verificare).","Circa 500 ¥ (3 €), da verificare.",["https://www.kiyomizudera.or.jp/en/","sito ufficiale"],"","Kiyomizu-dera+Kyoto","Kiyomizu-dera su Google Maps","Sabato e domenica molto affollati.",""],
+ ["sannen","kyoto","Sannenzaka e Ninenzaka","strade storiche",6,"","Strade libere; negozi circa dalle 10 alle 17:30 (da verificare).","Libero.",null,"Nessun sito, strade libere.","Sannenzaka+Kyoto","Sannenzaka su Google Maps","Si arriva a piedi da Kiyomizu-dera, scendendo.",""],
+ ["bambu","kyoto","Arashiyama, bosco di bambù","bosco",7,"","Sempre accessibile.","Gratuito.",null,"Nessun sito, luogo libero.","Arashiyama+Bamboo+Grove+Kyoto","Bosco di bambù su Google Maps","Molto affollato dopo le 9, meglio presto.",""],
+ ["tenryu","kyoto","Tenryu-ji","tempio buddista zen con giardino",7,"","L'ufficio del tempio è aperto dalle 8:30 alle 17:00; orari del giardino da verificare.","Circa 500 ¥ (3 €) per il giardino, da verificare.",["https://www.tenryuji.com/en/","sito ufficiale"],"","Tenryu-ji+Kyoto","Tenryu-ji su Google Maps","Il giardino è tra i più belli di Kyoto.",""],
+ ["kinkaku","kyoto","Padiglione d'Oro, Kinkaku-ji","tempio buddista zen",7,"","Dalle 9:00 alle 17:00.","Circa 500 ¥ (3 €), da verificare.",["https://www.shokoku-ji.jp/en/kinkakuji/","sito ufficiale"],"","Kinkaku-ji+Kyoto","Kinkaku-ji su Google Maps","Il biglietto è un portafortuna di carta, da conservare.",""],
+ ["ginkaku","kyoto","Padiglione d'Argento, Ginkaku-ji","tempio buddista zen",9,"","Dalle 8:30 alle 17:00 (estate, da marzo a novembre).","Circa 500 ¥ (3 €), da verificare.",["https://www.shokoku-ji.jp/en/ginkakuji/","sito ufficiale"],"","Ginkaku-ji+Kyoto","Ginkaku-ji su Google Maps","Il weekend lungo per la festa va dal 9 all'11/10: andare all'apertura.",""],
+ ["filosofo","kyoto","Sentiero del Filosofo","passeggiata lungo un canale",9,"","Sempre accessibile.","Gratuito.",null,"Nessun sito, sentiero libero.","Philosopher%27s+Path+Kyoto","Sentiero del Filosofo su Google Maps","Collega Ginkaku-ji ai templi a sud, circa 2 km.",""],
+ ["nishiki","kyoto","Mercato Nishiki","mercato alimentare coperto",9,"","Negozi circa dalle 10 alle 18; alcuni chiusi il mercoledì (da verificare).","Libero, si paga ciò che si compra.",null,"Sito da trovare: sito del mercato.","Nishiki+Market+Kyoto","Mercato Nishiki su Google Maps","Mangiare camminando è spesso vietato, ci si ferma nel negozio.",""],
+ ["todaiji","nara","Todai-ji, Grande Buddha","tempio buddista UNESCO",8,"","Dalle 7:30 alle 17:30 da aprile a ottobre, quindi in viaggio; nessuna chiusura nel periodo.","Adulti 800 ¥ (4,60 €); biglietto unico con il museo 1.200 ¥ (6,90 €).",["https://www.todaiji.or.jp/en/?p=8117","sito ufficiale, orari e prezzi"],"","Todai-ji+Nara","Todai-ji su Google Maps","Il Grande Buddha è nel Daibutsuden, uno dei più grandi edifici in legno.",""],
+ ["naraparco","nara","Parco di Nara, cervi","parco",8,"","Sempre accessibile.","Gratuito; biscotti per i cervi circa 200 ¥ (1 €), da verificare.",null,"Sito da trovare: sito turistico di Nara.","Nara+Park","Parco di Nara su Google Maps","I cervi mordono se vedono il cibo, non tenerlo in tasca.",""],
+ ["doton","osaka","Dotonbori","quartiere",12,"","Sempre accessibile, vivace di sera.","Libero.",null,"Nessun sito, quartiere libero.","Dotonbori+Osaka","Dotonbori su Google Maps","Domenica sera molto affollata.",""],
+ ["osakajo","osaka","Castello di Osaka","castello con museo",13,"","Torre di norma dalle 9:00 alle 17:00 (da verificare); il sito non dà orari, chiude solo a fine anno.","Circa 1.200 ¥ (7 €) per la torre (da verificare); parco libero.",["https://www.osakacastle.net/english/","sito ufficiale"],"","Osaka+Castle","Castello di Osaka su Google Maps","Si sale a piedi dal parco, molte scale.","online, anticipo da verificare"],
+ ["kuromon","osaka","Mercato Kuromon","mercato alimentare",13,"","Negozi circa dalle 9 alle 17 (da verificare); molti chiudono la sera, alcune bancarelle chiudono in certi giorni.","Libero, si paga ciò che si mangia.",null,"Sito da trovare: sito del mercato.","Kuromon+Market+Osaka","Mercato Kuromon su Google Maps","Venire presto.",""],
+ ["shinsekai","osaka","Shinsekai e Tsutenkaku","quartiere con torre panoramica",13,"","Quartiere sempre accessibile; torre aperta al pomeriggio e alla sera (da verificare).","Quartiere libero; torre circa 1.000 ¥ (6 €), da verificare.",null,"Sito da trovare: sito della torre.","Shinsekai+Tsutenkaku+Osaka","Shinsekai su Google Maps","Zona dei kushikatsu, da provare.",""],
+ ["himeji","himeji","Castello di Himeji","castello UNESCO",null,"","Dalle 9:00 alle 17:00, ultimo ingresso alle 16:00; chiuso solo il 29 e 30 dicembre, quindi aperto durante il viaggio.","Adulti 2.500 ¥ (14,40 €); biglietto unico con il giardino Koko-en 2.600 ¥ (14,90 €).",["https://www.himejicastle.jp/en","sito ufficiale"],"","Himeji+Castle","Castello di Himeji su Google Maps","Non serve prenotare, ma lun 11/10 è festa e c'è coda: arrivare all'apertura; si cammina scalzi o con ciabatte in sacchetto, scale ripide.",""],
+ ["hiroshima","hiro","Parco della Pace e Museo, Hiroshima","museo e memoriale",10,"","Orari e chiusure di ottobre da verificare.","Circa 200 ¥ (1 €) per il museo, da verificare.",["https://hpmmuseum.jp/?lang=eng","sito del museo"],"","Hiroshima+Peace+Memorial+Museum","Parco della Pace su Google Maps","Viaggio in shinkansen costoso e lungo (da verificare).",""],
+ ["miyajima","hiro","Itsukushima e Miyajima","tempio shintoista su isola, torii nel mare",11,"","Orari del santuario e della marea da verificare.","Circa 300 ¥ (2 €) più il traghetto, da verificare.",["https://www.itsukushimajinja.jp/en/","sito del santuario"],"","Itsukushima+Shrine+Miyajima","Itsukushima su Google Maps","Con la bassa marea si arriva al torii a piedi, controllare gli orari.",""]
+,
+ ["hamarikyu","tokyo","Giardino Hama-rikyu Onshi-teien","giardino",null,"","Orari non indicati nella guida; da verificare.","Circa 300 ¥ (1,70 €), da verificare.",["https://www.tokyo-park.or.jp/teien/en/hama-rikyu/", "sito ufficiale (indirizzo dalla guida)"],"","Hama-rikyu+Gardens+Tokyo","Hama-rikyu su Google Maps","Dalla guida: uno dei luoghi più idilliaci di Tokyo, un’oasi verde lontana dalle zone più trafficate. Dedicare mezza giornata a passeggiare tra pini e prati curati o a bere un tè accarezzati dalla brezza della baia. Gli edifici di Shiodome sorgono sopra la vegetazione e fanno belle foto.",""],
+ ["nakajima","tokyo","Casa da tè Nakajima-no-ochaya, nel giardino Hama-rikyu","casa da tè",null,"","Orari non indicati nella guida; da verificare.","Prezzi non indicati nella guida; da verificare.",null,"Sito da trovare: sito del giardino Hama-rikyu.","Nakajima-no-ochaya+Hama-rikyu+Tokyo","Casa da tè su Google Maps","Dalla guida: sorge al centro dello stagno Shiori-no-ike, con terrazza sull’acqua e ampia vista sul giardino. Qui si assaggiano i wagashi, i dolcetti che accompagnano la cerimonia del tè. Visita pensata come pausa dentro il giardino Hama-rikyu.",""],
+ ["imperiale","tokyo","Palazzo Imperiale, tour ufficiale","monumento · palazzo",null,"","Due tour gratuiti al giorno, alle 10:00 e alle 13:30. In estate (da fine luglio a fine agosto) solo il tour del mattino. Non nel nostro periodo.","Gratuito. Il tour dura circa 90 minuti.",null,"Sito da trovare: prenotazione online sul sito dell’Agenzia della Casa Imperiale.","Imperial+Palace+Tokyo","Palazzo Imperiale su Google Maps","Dalla guida: da fuori si vede poco, quindi il modo migliore è il tour ufficiale. Si vede l’esterno del Kyuden (sala del trono), le due storiche torri, diversi edifici governativi e si percorre il ponte Nijubashi. Non si entra in nessun edificio. I posti si esauriscono in fretta: provare ad arrivare prima il giorno stesso non dà garanzie.","fino a 1 mese"],
+ ["mori","tokyo","Museo d’Arte Mori, Roppongi Hills","museo d’arte",null,"","Orari non indicati nella guida; da verificare.","Interi 2.300 ¥ (13,20 €), bambini gratis, da verificare.",["https://mori.art.museum/", "sito ufficiale (indirizzo dalla guida)"],"","Mori+Art+Museum+Tokyo","Museo Mori su Google Maps","Dalla guida: si trova a Roppongi Hills, uno dei due megacomplessi del quartiere. Fa parte del Triangolo Artistico di Roppongi.",""],
+ ["suntory","tokyo","Museo d’Arte Suntory, Tokyo Midtown","museo d’arte",null,"","Orari non indicati nella guida; da verificare.","Interi 1.700 ¥ (9,80 €), bambini gratis, da verificare.",["https://www.suntory.com/sma/", "sito ufficiale (indirizzo dalla guida)"],"","Suntory+Museum+of+Art+Tokyo","Museo Suntory su Google Maps","Dalla guida: ospitato a Tokyo Midtown, l’altro megacomplesso di Roppongi. Fa parte del Triangolo Artistico di Roppongi.",""],
+ ["teamlab","tokyo","teamLab Borderless, Azabudai Hills","museo di arte digitale",null,"","Orari non indicati nella guida; da verificare.","Da 3.800 ¥ (21,80 €), da verificare.",["https://www.teamlab.art/e/tokyo/", "sito ufficiale (indirizzo dalla guida)"],"","teamLab+Borderless+Tokyo","teamLab Borderless su Google Maps","Dalla guida: gestito dal collettivo teamLab, comprende una serie di installazioni interattive di arte digitale, dentro il Mori Building Digital Art Museum.",""],
+ ["azabudai","tokyo","Azabudai Hills e Mori JP Tower","quartiere · grattacielo",null,"","Sempre accessibile; negozi e locali con orari propri, da verificare.","Libero.",null,"Sito da trovare: sito di Azabudai Hills.","Azabudai+Hills+Tokyo","Azabudai Hills su Google Maps","Dalla guida: ultimo progetto del gruppo Mori, comprende l’edificio più alto del Giappone, la Mori JP Tower, alta 327 m. Ospita anche teamLab Borderless.",""],
+ ["toranomonh","tokyo","Toranomon Hills","quartiere · grattacieli",null,"","Sempre accessibile; negozi e locali con orari propri, da verificare.","Libero.",null,"Sito da trovare: sito di Toranomon Hills.","Toranomon+Hills+Tokyo","Toranomon Hills su Google Maps","Dalla guida: quattro grattacieli con residenze, negozi e uffici e molte attrazioni, tra cui Toranomon Yokocho.",""],
+ ["yokocho","tokyo","Toranomon Yokocho","ristoranti · area gastronomica",null,"","Orari dei singoli locali da verificare.","Dipende da cosa si ordina; prezzi non indicati nella guida.",null,"Sito da trovare: sito di Toranomon Hills.","Toranomon+Yokocho+Tokyo","Toranomon Yokocho su Google Maps","Dalla guida: diversi spazi gastronomici gestiti da alcuni dei migliori ristoranti del Giappone. Attenzione: D è allergico a molluschi e crostacei, controllare i menu.",""],
+ ["oval","tokyo","Oval Plaza e statua Roots","piazza · picnic",null,"","Sempre accessibile (da verificare).","Libero; il bento si compra a parte.",null,"Sito da trovare: sito di Toranomon Hills.","Oval+Plaza+Toranomon+Hills+Tokyo","Oval Plaza su Google Maps","Dalla guida: per pranzo si può comprare un bento e fare un picnic sull’erba accanto all’imponente statua Roots, alta 10 m, dell’artista spagnolo Jaume Plensa.",""],
+ ["tokyotower","tokyo","Tokyo Tower","torre panoramica · monumento",null,"","Orari non indicati nella guida; da verificare. Ogni sera la torre si illumina.","Interi 1.500 ¥ (8,60 €), bambini 600 ¥, da verificare.",["https://en.tokyotower.co.jp/", "sito ufficiale (indirizzo dalla guida)"],"","Tokyo+Tower","Tokyo Tower su Google Maps","Dalla guida: torre per le telecomunicazioni del 1958, alta circa 333 m, la più alta del mondo all’epoca. Con la struttura reticolare arancione e bianca è ispirata alla Tour Eiffel ma pesa la metà. Primo grande monumento del Giappone del dopoguerra. Parte dell’acciaio viene dalla fusione di carri armati americani della guerra di Corea. Ogni sera spettacoli di luce a energia solare, come simbolo di pace. Il tempio Zojo-ji vicino offre una bella vista sulla torre.",""],
+ ["shiba","tokyo","Parco di Shiba e cascata Momiji","parco",null,"","Parco sempre accessibile (da verificare).","Gratuito.",["https://www.tokyo-park.or.jp/park/siba/", "sito ufficiale (indirizzo dalla guida)"],"","Shiba+Park+Tokyo","Parco di Shiba su Google Maps","Dalla guida: splendidi panorami stagionali con olmi giapponesi, canfore, ginkgo, ciliegi e pruni. La cascata Momiji, tra il tempio e la Tokyo Tower, è particolarmente suggestiva in autunno. Il parco ospita eventi occasionali vicino all’ingresso Onarimon, tra cui un Oktoberfest due volte l’anno, in primavera e in autunno (date da verificare).",""],
+ ["rakuen","tokyo","Shisha Bar Rakuen Nishi-azabu","cocktail-bar · shisha bar",null,"","Dalle 20:00 alle 5:00, aperto tutta la notte (da verificare).","Prezzi non indicati nella guida; da verificare.",null,"Sito da trovare: sito del locale.","Shisha+Bar+Rakuen+Nishi-azabu+Tokyo","Rakuen su Google Maps","Dalla guida: locale alla moda aperto tutta la notte, con shisha, luci laser e gin giapponese in una sala illuminata di rosso.",""],
+ ["harmonica","tokyo","Harmonica Yokochō, Kichijōji","vicolo serale di locali minuscoli",null,"","Orari dei singoli locali da verificare; di solito aperti la sera.","Dipende da cosa si ordina; prezzi non indicati nel video.",null,"Nessun sito, vicolo libero.","Harmonica+Yokocho+Kichijoji+Tokyo","Harmonica Yokochō su Google Maps","Dal video (reel salvato il 15/12/2026): uno yokochō che l’autore apprezza molto. Locali grandi come uno sgabuzzino, 5–6 persone al massimo, seduti spalla a spalla con i salaryman; molti fanno yakitori, ma c’è molto altro. Bello anche solo camminare senza fermarsi. Allergia di D: chiedere gli ingredienti, molti locali servono anche frutti di mare.",""],
+ ["nonbei","tokyo","Nonbei Yokochō, Shibuya","vicolo serale accanto alla ferrovia",null,"","Orari dei singoli locali da verificare; di solito aperti la sera.","Dipende da cosa si ordina; prezzi non indicati nel video.",null,"Nessun sito, vicolo libero.","Nonbei+Yokocho+Shibuya+Tokyo","Nonbei Yokochō su Google Maps","Dal video: incastrato proprio a fianco alla ferrovia; si fa amicizia in un attimo, anche senza parlare giapponese. Adatto alla sera dopo l’incrocio di Shibuya (giorno 3).",""],
+ ["yurakucho","tokyo","Yurakucho, ristorantini sotto la ferrovia (vicino a Ginza)","zona di locali sotto i binari",null,"","Orari dei singoli locali da verificare; di solito aperti la sera.","Dipende da cosa si ordina; prezzi non indicati nel video.",null,"Nessun sito, zona libera.","Yurakucho+Gaado+Shita+Tokyo","Yurakucho su Google Maps","Dal video: la zona più pittoresca, accanto a Ginza, con tantissimi ristorantini sotto i binari. Mentre si mangia si sente vibrare tutto al passaggio del treno. I locali sono minuscoli, quindi il bagno è spesso in comune: ci si fa dare le chiavi dal proprietario.",""],
+ ["ebisuyoko","tokyo","Ebisu Yokochō","vicolo serale di locali minuscoli",null,"","Orari dei singoli locali da verificare; di solito aperti la sera.","Dipende da cosa si ordina; prezzi non indicati nel video.",null,"Nessun sito, vicolo libero.","Ebisu+Yokocho+Tokyo","Ebisu Yokochō su Google Maps","Dal video: citato come «bellissimo», senza altri dettagli.",""],
+ ["oimachi","tokyo","Yokochō di Oimachi","vicolo serale di locali minuscoli",null,"","Orari dei singoli locali da verificare; di solito aperti la sera.","Dipende da cosa si ordina; prezzi non indicati nel video.",null,"Nessun sito, vicolo libero.","Oimachi+Yokocho+Tokyo","Yokochō di Oimachi su Google Maps","Dal video: citato tra gli altri yokochō da vedere, senza altri dettagli; il nome esatto del vicolo va verificato.",""],
+ ["omoide","tokyo","Omoide Yokochō, Shinjuku","vicolo serale di locali minuscoli",null,"","Orari dei singoli locali da verificare; di solito aperti la sera.","Dipende da cosa si ordina; prezzi non indicati nel video.",null,"Nessun sito, vicolo libero.","Omoide+Yokocho+Shinjuku+Tokyo","Omoide Yokochō su Google Maps","Dal video: famosissimo, pittoresco e piace a tutti, ma molto turistico e un po’ snaturato rispetto ai veri yokochō; qualità-prezzo non sempre buono. Oggi è pulito e sicuro. Va bene per una passeggiata; portare contanti.",""],
+ ["kinosaki","kinosaki","Kinosaki Onsen","villaggio termale con ryokan e onsen",null,"","Dal video: gli onsen sono aperti fino alle 23, quindi ci si può passare quasi tutta la giornata. Orari dei singoli bagni da verificare.","Prezzi non indicati nel video; ryokan e bagni da verificare. Chi dorme in un ryokan riceve una tessera per l’onsen hopping.",null,"Sito da trovare: sito turistico di Kinosaki Onsen.","Kinosaki+Onsen","Kinosaki Onsen su Google Maps","Meta facoltativa da valutare, non nell’itinerario (reel salvato il 15/12/2026). Dal video: a poche ore da Kyoto (circa 2,5 ore, da verificare). Si dorme in un ryokan con tatami e futon, cena kaiseki e colazione tradizionale, e si gira in yukata passando da un onsen all’altro; il paese ha ponticelli, lanterne e stradine. Per dormirci servirebbe togliere notti ad altre tappe: da decidere insieme prima di cambiare itinerario e budget. Allergia di D: la cena kaiseki può includere molluschi e crostacei, avvisare il ryokan in anticipo.","ryokan, con l’alloggio"],
+ ["adachino","kyoto","Adachino Nembutsu-ji","tempio buddista con bosco di bambù poco noto",null,"","Orari non indicati nel video; da verificare.","Prezzo non indicato nel video; da verificare.",null,"Sito da trovare: sito del tempio.","Adashino+Nenbutsu-ji+Kyoto","Adachino Nembutsu-ji su Google Maps","Dal video (reel salvato il 15/12/2026): il bosco di bambù che quasi nessuno conosce, alternativa alla solita foresta di Arashiyama. Il nome nel video è scritto Adachino: la grafia usuale è Adashino Nenbutsu-ji, da verificare.",""],
+ ["togetsukyo","kyoto","Ponte Togetsukyo, Arashiyama","ponte panoramico",null,"","Sempre accessibile.","Gratuito (da verificare).",null,"Nessun sito, luogo libero.","Togetsukyo+Bridge+Arashiyama+Kyoto","Ponte Togetsukyo su Google Maps","Dal video: tappa del giorno di Arashiyama, tra Tenryu-ji e Kinkaku-ji.",""],
+ ["yasaka","kyoto","Santuario Yasaka","tempio shintoista",null,"","Orari non indicati nel video; da verificare.","Prezzo non indicato nel video; da verificare.",null,"Sito da trovare: sito del santuario.","Yasaka+Shrine+Kyoto","Santuario Yasaka su Google Maps","Dal video: sulla strada tra Sannenzaka e Gion, da raggiungere a Gion quando si accendono le lanterne.",""],
+ ["uji","kyoto","Uji, matcha","cittadina del tè verde",null,"","Orari dei locali da verificare.","Prezzi non indicati nel video; da verificare.",null,"Sito da trovare: sito turistico di Uji.","Uji+Kyoto","Uji su Google Maps","Dal video: bere un matcha a Uji, nel giorno 3. Nel video non è indicata la distanza da Kyoto: da verificare, con le gite già previste (Nara).",""],
+ ["kamo","kyoto","Fiume Kamo","passeggiata lungo il fiume",null,"","Sempre accessibile.","Gratuito.",null,"Nessun sito, luogo libero.","Kamo+River+Kyoto","Fiume Kamo su Google Maps","Dal video: tappa del giorno 3, vicino a Kawaramachi e Pontocho.",""],
+ ["pontocho","kyoto","Pontocho","vicolo serale di locali",null,"","Locali aperti la sera; orari da verificare.","Dipende da cosa si ordina; prezzi non indicati nel video.",null,"Nessun sito, vicolo libero.","Pontocho+Alley+Kyoto","Pontocho su Google Maps","Dal video: da visitare la sera. Allergia di D: chiedere gli ingredienti ai ristoranti. Per il filtro delle serate vedi anche gli yokochō di Tokyo.",""]
+,
+ ["tsite","tokyo","T-Site e libreria Tsutaya, Daikanyama","complesso architettonico con libreria",null,"","Orari non indicati; da verificare.","Ingresso libero (da verificare).",["https://store.tsite.jp/daikanyama/english/","pagina ufficiale T-Site Daikanyama"],"","T-SITE+Daikanyama+Tokyo","T-Site su Google Maps","Grande complesso architettonico con una libreria spettacolare. Curiosità: persone a passeggio col maialino al guinzaglio.",""],
+ ["hacienda","tokyo","Hacienda del Cielo, Daikanyama","rooftop bar e ristorante messicano",null,"","Dalle 11:30 alle 23:00.","Fascia di prezzo alta (¥¥¥).",["https://www.huge.co.jp/en/service/restaurant/modern_mexicano/hacienda/","scheda del gruppo Huge"],"","Hacienda+del+Cielo+Daikanyama","Hacienda del Cielo su Google Maps","Terrazza panoramica, cucina messicana moderna e cocktail.","",null,[["https://www.tablecheck.com/it/shops/hacienda-daikanyama/reserve","prenotazione su TableCheck"]]],
+ ["tsukiji","tokyo","Mercato di Tsukiji (mercato esterno)","mercato del pesce e street food",null,"","Dalle 9:00 (da verificare).","Libero, si paga ciò che si mangia.",["https://www.tsukiji.or.jp/english/","sito ufficiale del Mercato Esterno di Tsukiji"],"","Tsukiji+Outer+Market+Tokyo","Mercato di Tsukiji su Google Maps","Pesce appena pescato, spuntini, frutta e verdura, tanti locali di sushi e kaisen-don. D è allergico a molluschi e crostacei: molte bancarelle sono di pesce, scegliere con cura.","",["https://www.instagram.com/tsukijicity/","@tsukijicity"]],
+ ["yamacho","tokyo","Bancarella Yamachō, Tsukiji","street food",null,"","Da verificare.","Economica (da verificare).",null,"Sito non trovato (negozio piccolo): vedi il sito del mercato di Tsukiji.","Tsukiji+Yamacho+tamagoyaki","Bancarella Yamachō su Google Maps","Tamagoyaki alla griglia.",""],
+ ["hongwanji","tokyo","Tsukiji Hongwan-ji","tempio buddista",null,"","Da verificare.","Da verificare.",null,"Sito ufficiale non verificato (non era raggiungibile).","Tsukiji+Hongwanji+Tokyo","Tsukiji Hongwan-ji su Google Maps","Tempio storico, edificio del 1934 dall'architettura insolita.",""],
+ ["roppongihills","tokyo","Roppongi Hills","complesso (uno dei due megacomplessi di Roppongi)",null,"","Orari dei singoli negozi da verificare.","Libero.",["https://www.roppongihills.com/en/","Roppongi Hills ufficiale"],"","Roppongi+Hills+Tokyo","Roppongi Hills su Google Maps","Ospita il Museo d'Arte Mori.",""],
+ ["midtown","tokyo","Tokyo Midtown","complesso (uno dei due megacomplessi di Roppongi)",null,"","Orari dei singoli negozi da verificare.","Libero.",["https://en.tokyo-midtown.com/","Tokyo Midtown ufficiale"],"","Tokyo+Midtown+Roppongi","Tokyo Midtown su Google Maps","L'altro megacomplesso di Roppongi; ospita il Museo d'Arte Suntory.",""],
+ ["setagaya","tokyo","Linea tram Setagaya","tram d'epoca",null,"","Da verificare.","Da verificare.",["https://sg50th.tokyo/","sg50th.tokyo"],"","Setagaya+Line+Tokyo","Linea tram Setagaya su Google Maps","Tram d'epoca, 5 km da Sangenjaya attraverso 10 zone residenziali, alimentata solo da energie rinnovabili.",""],
+ ["gotokuji","tokyo","Gōtoku-ji","tempio buddista",null,"","Da verificare.","Da verificare.",["https://gotokuji.jp/","gotokuji.jp"],"","Gotokuji+temple+Tokyo","Gōtoku-ji su Google Maps","Fermata Miyanosaka. Luogo d'origine del maneki-neko, con migliaia di statuette.",""],
+ ["shoin","tokyo","Shōin-jinja","santuario",null,"","Da verificare.","Da verificare.",["https://shoinjinja.org/","shoinjinja.org"],"","Shoin+jinja+Tokyo","Shōin-jinja su Google Maps","Dedicato a Yoshida Shōin; d'estate ha un pergolato con i fūrin.",""],
+ ["yoyogi","tokyo","Yoyogi-kōen","parco",null,"","Sempre accessibile (da verificare).","Gratuito.",null,"Sito non trovato.","Yoyogi+Park+Tokyo","Yoyogi-kōen su Google Maps","Picnic e musica; nel weekend mercati contadini e festival internazionali.",""],
+ ["gyoza","tokyo","Harajuku Gyōza-rō","ristorante di gyōza",null,"","Dalle 11:30 alle 21:00.","Economico (¥).",null,"Sito non trovato.","Harajuku+Gyoza+Ro+Tokyo","Harajuku Gyōza-rō su Google Maps","Gyōza; spesso c'è coda ma il servizio è rapido.",""],
+ ["jangara","tokyo","Kyūshū Jangara, Harajuku","ristorante di rāmen",null,"","Dalle 10:00 alle 22:00.","Economico (¥).",null,"Sito non trovato.","Kyushu+Jangara+Harajuku+Tokyo","Kyūshū Jangara su Google Maps","Rāmen tonkotsu e chāshū. D: verificare se nel brodo ci sono crostacei.",""],
+ ["maisen","tokyo","Maisen, Aoyama","ristorante di tonkatsu",null,"","Dalle 11:00 alle 21:00.","Fascia media (¥¥).",null,"Sito non trovato.","Maisen+Tonkatsu+Aoyama+Tokyo","Maisen su Google Maps","Panini al tonkatsu in un ex sentō.",""],
+ ["initial","tokyo","Initial, Harajuku","dolci",null,"","Dalle 12:00 alle 22:00 da lunedì a venerdì, dalle 11:00 sabato e domenica.","Economico (¥).",null,"Sito non trovato.","Initial+Harajuku+parfait+Tokyo","Initial su Google Maps","Parfait alla frutta e gelato.",""]
+].map(function(a){return {id:a[0],g:a[1],name:a[2],type:a[3],day:a[4],alt:a[5]==="alt",hours:a[6],price:a[7],site:a[8],siteNote:a[9],mq:a[10],ml:a[11],note:a[12],book:a[13],ig:a[14]||null,more:a[15]||null}});
+var KIND={"adachino":"tempio","togetsukyo":"ponte","yasaka":"santuario","uji":"cittadina","kamo":"passeggiata","pontocho":"vicolo serale","kinosaki":"terme","harmonica":"vicolo serale","nonbei":"vicolo serale","yurakucho":"ristorante","ebisuyoko":"vicolo serale","oimachi":"vicolo serale","omoide":"vicolo serale","senso": "tempio", "ueno": "parco", "akiba": "quartiere", "meiji": "santuario", "harajuku": "quartiere", "shibuya": "punto panoramico", "shinjuku": "quartiere", "yanaka": "quartiere", "shimokita": "quartiere", "odaiba": "quartiere", "toshogu": "santuario", "kegon": "natura", "kotoku": "tempio", "tsurugaoka": "santuario", "funivia": "esperienza", "ashi": "esperienza", "onsen": "terme", "gion": "quartiere", "fushimi": "santuario", "kiyomizu": "tempio", "sannen": "quartiere", "bambu": "natura", "tenryu": "tempio", "kinkaku": "tempio", "ginkaku": "tempio", "filosofo": "passeggiata", "nishiki": "mercato", "todaiji": "tempio", "naraparco": "parco", "doton": "quartiere", "osakajo": "castello", "kuromon": "mercato", "shinsekai": "quartiere", "himeji": "castello", "hiroshima": "museo", "miyajima": "santuario", "hamarikyu": "giardino", "nakajima": "casa da tè", "imperiale": "monumento", "mori": "museo", "suntory": "museo", "teamlab": "museo", "azabudai": "grattacielo", "toranomonh": "quartiere", "yokocho": "ristorante", "oval": "parco", "tokyotower": "monumento", "shiba": "parco", "rakuen": "cocktail-bar"};
+var UNPL={adachino:1,togetsukyo:1,yasaka:1,uji:1,kamo:1,pontocho:1,harmonica:1,nonbei:1,yurakucho:1,ebisuyoko:1,oimachi:1,omoide:1,hamarikyu:1,nakajima:1,imperiale:1,mori:1,suntory:1,teamlab:1,azabudai:1,toranomonh:1,yokocho:1,oval:1,tokyotower:1,shiba:1,rakuen:1};
+var TAGS={senso:"tempio",ueno:"parco,museo",akiba:"quartiere,shopping",meiji:"santuario,giardino,foresta",harajuku:"quartiere,shopping",shibuya:"panorama",shinjuku:"quartiere,vita notturna",yanaka:"quartiere",shimokita:"quartiere,shopping",odaiba:"quartiere",toshogu:"santuario",kegon:"natura,cascata",kotoku:"tempio",tsurugaoka:"santuario",funivia:"funivia,panorama",ashi:"lago,battello",onsen:"onsen",gion:"quartiere",fushimi:"santuario",kiyomizu:"tempio",sannen:"quartiere",bambu:"natura",tenryu:"tempio,giardino",kinkaku:"tempio",ginkaku:"tempio",filosofo:"passeggiata",nishiki:"mercato",todaiji:"tempio",naraparco:"parco,animali",doton:"quartiere,vita notturna",osakajo:"castello",kuromon:"mercato",shinsekai:"quartiere,panorama",himeji:"castello",hiroshima:"museo,memoriale",miyajima:"santuario,isola",hamarikyu:"giardino",nakajima:"casa da tè",imperiale:"palazzo storico",mori:"museo",suntory:"museo",teamlab:"museo",azabudai:"grattacielo,complesso",toranomonh:"complesso",yokocho:"food hall",oval:"opera d'arte,picnic",tokyotower:"monumento,panorama",shiba:"parco",rakuen:"cocktail-bar",harmonica:"vicolo serale",nonbei:"vicolo serale",ebisuyoko:"vicolo serale",oimachi:"vicolo serale",omoide:"vicolo serale",yurakucho:"vicolo serale,ristorante",kinosaki:"onsen,ryokan",adachino:"tempio,natura",togetsukyo:"ponte",yasaka:"santuario",uji:"cittadina,matcha",kamo:"passeggiata",pontocho:"vicolo serale,ristorante",tsite:"architettura,libreria",hacienda:"rooftop bar,ristorante",tsukiji:"mercato",yamacho:"street food",hongwanji:"tempio",roppongihills:"complesso",midtown:"complesso",setagaya:"tram",gotokuji:"tempio",shoin:"santuario",yoyogi:"parco",gyoza:"ristorante",jangara:"ristorante",maisen:"ristorante",initial:"dolci"};
+var XTRA={
+ meiji:{add:"Rituale nikku-sai alle 8 e alle 14. Foresta di 69 ettari: meglio arrivare presto in un giorno feriale. Nel santuario principale è vietato fotografare, mangiare e fumare. Il giardino interno (Gyoen), a metà del sentiero, ha uno stagno di carpe koi, tartarughe e il giardino degli iris: ¥500, poco affollato."},
+ imperiale:{more:[["https://kikuyou.or.jp/koukyosankan/en.html","informazioni sul tour"],["https://sankan.kunaicho.go.jp","prenotazione sul sito dell'Agenzia della Casa Imperiale"]]},
+ mori:{ig:["https://instagram.com/moriartmuseum/","@moriartmuseum"],add:"Col biglietto c'è lo sconto al Suntory e al Centro Nazionale delle Arti."},
+ suntory:{ig:["https://www.instagram.com/suntoryglobal/","@suntoryglobal (account del gruppo, non del museo)"]},
+ rakuen:{ig:["https://www.instagram.com/rakuen_nishiazabu","@rakuen_nishiazabu"]},
+ azabudai:{ig:["https://www.instagram.com/azabudaihillsofficial/","@azabudaihillsofficial"],more:[["https://www.azabudai-hills.com/en/teamlabborderless/index.html","sito Azabudai Hills"]]},
+ teamlab:{ig:["https://www.instagram.com/teamlab_borderless/","@teamlab_borderless"],more:[["https://borderless-planets.teamlab.art/en","sito teamLab Borderless"]]},
+ toranomonh:{ig:["https://www.instagram.com/toranomonhillsofficial/","@toranomonhillsofficial"],more:[["https://www.toranomonhills.com/en/","Toranomon Hills ufficiale"]]},
+ yokocho:{ig:["https://www.instagram.com/toranomonhillsofficial/","@toranomonhillsofficial"],more:[["https://www.toranomonhills.com/toranomonyokocho/index.html","Toranomon Yokocho ufficiale"]]},
+ oval:{ig:["https://www.instagram.com/toranomonhillsofficial/","@toranomonhillsofficial"],more:[["https://www.toranomonhills.com/en/","Toranomon Hills ufficiale"]]},
+ tokyotower:{ig:["https://www.instagram.com/tokyotower_official/","@tokyotower_official"]},
+ shiba:{more:[["https://www.city.minato.tokyo.jp/easyjp/en/about/sightseeing/shiba.html","guida del comune di Minato"]]},
+ todaiji:{ig:["https://www.instagram.com/todaiji.official/","@todaiji.official"]},
+ kiyomizu:{ig:["https://www.instagram.com/feel_kiyomizudera/","@feel_kiyomizudera"]},
+ funivia:{ig:["https://www.instagram.com/hakonenavi","@hakonenavi"]},
+ ashi:{ig:["https://www.instagram.com/hakonenavi","@hakonenavi"]}
+};
+["tsite","hacienda","tsukiji","yamacho","hongwanji","roppongihills","midtown","setagaya","gotokuji","shoin","yoyogi","gyoza","jangara","maisen","initial"].forEach(function(k){UNPL[k]=1});
+var IMG={kotoku:"https://www.kotoku-in.jp/img/ogp.jpg",funivia:"https://www.hakonenavi.jp/international/resources/en/ogp.jpg",ashi:"https://www.hakonenavi.jp/international/resources/en/ogp.jpg",kiyomizu:"https://www.kiyomizudera.or.jp/en/img/common/ogp/ogp.jpg",todaiji:"https://www.todaiji.or.jp/wp-content/uploads/2022/05/daibutsuden00.jpg",osakajo:"https://www.osakacastle.net/sns.jpg",himeji:"https://www.himejicastle.jp/ogp.png",mori:"https://www.mori.art.museum/common/img/share.png",suntory:"https://www.suntory.com/sma/ogp/sma1.png",teamlab:"https://assets.team-lab.com/b5EBo9Uo-OK6SM09ZTkEZQ/0af98ae3-b58d-4116-95e8-296cce61a300/width=1200,format=jpeg",tsukiji:"https://www.tsukiji.or.jp/assets/images/ogp.jpg?210212",midtown:"https://en.tokyo-midtown.com/assets/images/ogp.png",gotokuji:"https://gotokuji.jp/img/ogp.jpg"};
+var AT={};ATT.forEach(function(a){a.tags=(TAGS[a.id]||KIND[a.id]||"altro").split(",");a.kind=a.tags[0];a.unpl=!!UNPL[a.id];var x=XTRA[a.id];if(x){if(x.ig)a.ig=x.ig;if(x.more)a.more=x.more;if(x.add)a.note=a.note+" "+x.add}a.img=IMG[a.id]||null;AT[a.id]=a});
+
+var OPEN=[
+ {t:"Voli",items:[
+  ["Compagnia, aeroporto di scalo e durata della coincidenza",1],["Bagaglio in stiva incluso per entrambi",1],["Biglietto unico, così la coincidenza è garantita",1],["Prezzo totale per 2 persone, salvato nel tab Voli con la data",1],
+  ["Biglietto unico per andata e ritorno, con scalo a Istanbul in entrambe le tratte: confermato, la coincidenza è garantita",1],["Orario di partenza del ritorno da Haneda: confermato ven 15/10 alle 21:35",1],
+  ["Tassa d'uscita dal Giappone: quasi certamente inclusa. Nel dettaglio Turkish, tra le tasse da 178,96 €, ci sono oneri di servizio aeroportuali internazionali 20 €, oneri di servizio della struttura per i passeggeri 33,76 € (probabile PSFC di Haneda) e una tariffa di sicurezza di 34,34 € per 2, circa 6.000 ¥, cioè 3.000 ¥ a persona con etichetta generica. Da riconfermare sul biglietto elettronico (codice TK)",0],
+  ["L'assicurazione da 179,90 € (polizza XCover venduta da Turkish) ha massimali bassi per annullamento (1.000 €) e bagaglio (1.000 €), mentre le spese mediche arrivano a 5 milioni di euro con franchigia di 50 €; esclude le condizioni mediche preesistenti. Da controllare sul certificato se i limiti valgono a persona e, per ritardo e bagaglio, le esclusioni per terremoti e tsunami. Dettagli nella sezione Voli",0],
+  ["La trattenuta di 150 € in caso di rimborso è a persona o per prenotazione",0],["Prenotare il volo entro il 28/02/2027 (prezzo del 12/12/2026 da riconfermare)",0]]},
+ {t:"Alloggi",items:[
+  ["Cercare e prenotare gli alloggi delle 5 tappe (tutti in stato «Da cercare»), con cancellazione gratuita",0],["Kyoto, 5 notti: prenotare presto per il weekend lungo della festa dell'11/10",0],["Hiroshima, 2 notti (9-11/10): prenotare presto per il weekend lungo",0],
+  ["Prezzi di Kyoto, Hiroshima e Osaka: sono stime, da verificare con le ricerche reali",0],["Per ogni alloggio: dimensioni della camera, meno di 5 minuti a piedi da una stazione, lavatrice a gettoni in almeno uno a metà viaggio",0],["Tasse di soggiorno a Tokyo e Osaka: importi esatti",0],["Tokyo: valutare Shinjuku Sud come zona (spunto dal reel), prezzi e collegamenti con Haneda",0]]},
+ {t:"Visite guidate, biglietti e attività",items:[
+  ["Giorno 4: Nikko oppure Kamakura",0],
+  ["Itinerario scelto il 15/12/2026: Tokyo 4 notti, Kyoto 5 (con Nara), Hiroshima 2 (con Miyajima), Osaka 2, Tokyo 2, con Nikko in giornata. Hakone e Himeji tolte",1],
+  ["Attrazioni di Tokyo prese dalla guida cartacea (Palazzo Imperiale, Hama-rikyu, Tokyo Tower, Shiba, Roppongi e Toranomon, Azabudai): scegliere quali tenere e in quale giorno dell’itinerario, ora sono «Da collocare»",0],["Palazzo Imperiale: scegliere il giorno e prenotare il tour gratuito (10:00 o 13:30, fino a 1 mese prima, posti limitati)",0],["Per i musei di Roppongi (Mori, Suntory) e per teamLab Borderless controllare orari e biglietti; la guida dà solo i prezzi",0],
+  ["Valutare se prenotare qualche visita guidata o tour (ancora nessuna prevista), per esempio a Kyoto, Nara o un tour del cibo a Osaka",0],
+  ["Ingressi e attività: la stima di 200–350 € va verificata sui prezzi reali di templi, castelli, musei e onsen",0],
+  ["Attrazioni: controllare su ogni sito ufficiale gli orari di ottobre 2027 e i prezzi segnati «da verificare» nel tab Attrazioni (templi di Kyoto, Osaka, Nikko, Kamakura, Hakone)",0],["Castello di Osaka: orari e se conviene il biglietto online in anticipo",0],
+  ["Miyajima: orari di marea e traghetto il giorno 11 (10/10)",0],["Nikko: orari del santuario Toshogu e dell'autobus per la cascata Kegon",0]]},
+ {t:"Trasporti interni",items:[
+  ["Shinkansen Tokyo → Kyoto, Kyoto → Hiroshima, Hiroshima → Osaka e Shin-Osaka → Tokyo: prezzi stimati, prenotare entro il 07/09/2027 (Hayatoku 21 per Tokyo–Shin-Osaka da 12.980 ¥, vedi Trasporti interni)",0],["Prezzi stimati delle altre tratte da confermare",0],
+  ["Carta IC (Suica, PASMO o ICOCA) nel wallet dello smartphone",0],["Valigie: posto con spazio bagagli sullo shinkansen, oppure takkyubin tra gli hotel e zaino per 1–2 notti",0]]},
+ {t:"Pratiche e documenti",items:[
+  ["Controllare la scadenza dei due passaporti entro il 15/01/2027 (alcune fonti chiedono 6 mesi di validità residua)",1],["JESTA: ricontrollare la data di lancio entro il 01/07/2027 (per ora non dovrebbe servire a ottobre 2027)",0],
+  ["Compilare Visit Japan Web prima di partire",0],["Assicurazione di viaggio: vedi massimali nella sezione Voli",0],["Carta di credito per entrambi e yen in contanti",0],["Adattatore per prese di tipo A, 100 V",0],["Telefoni Android di entrambi: sbloccati, accettano SIM di qualsiasi operatore (confermato). Basta un controllo veloce delle bande giapponesi",1],["SIM dati: i telefoni non supportano eSIM, quindi 2 SIM fisiche travSIM Solo Giappone (25 GB per 30 giorni, 27 € l'una), da comprare su Amazon in estate 2027 e non ora, entro 25/08/2027. All'arrivo a Haneda alle 19:20 gli sportelli potrebbero essere chiusi",0],["travSIM: controllare la data entro cui va attivata la SIM e quando parte il conteggio dei 30 giorni, per non farla scadere prima del viaggio",0],["Medicinali: verificare quali non è ammesso portare dall'Italia in Giappone (per esempio farmaci con pseudoefedrina o codeina), i limiti di quantità e se serve il certificato Yunyu Kakunin-sho",0],["Assicurazione sanitaria: verificare se ne serve una per il periodo in Giappone. La polizza XCover del volo copre già spese mediche fino a 5 milioni di euro (franchigia 50 €), ma esclude le condizioni preesistenti: resta da valutare solo se basta",0]]},
+ {t:"Budget",items:[
+  ["Cibo e ingressi sono stime: confrontarle con le spese reali",0],["Cambio usato 174 ¥ per 1 €: riaggiornarlo vicino alla partenza",0],["Compilare la colonna Speso man mano che si prenota",0]]}
+];
+
+var STAYS=[
+ {city:"tokyo",n:4,from:"30/09",to:"04/10",zone:"Asakusa o Ueno: economiche, treno diretto da Haneda ad Asakusa",price:"65–100 €",yen:"11.310–17.400 ¥",tot:"260–400 €",est:"Prezzi da una rilevazione di agosto 2026"},
+ 
+ {city:"kyoto",n:5,from:"04/10",to:"09/10",zone:"Vicino alla stazione di Kyoto o a Shijo-Karasuma",price:"70–110 €",yen:"12.180–19.140 ¥",tot:"350–550 €",est:"Stima"},
+ {city:"hiroshima",n:2,from:"09/10",to:"11/10",zone:"Vicino alla stazione di Hiroshima (comoda per il tram e per Miyajima)",price:"60–90 €",yen:"10.440–15.660 ¥",tot:"120–180 €",est:"Stima"},
+ {city:"osaka",n:2,from:"11/10",to:"13/10",zone:"Namba, oppure Umeda",price:"60–90 €",yen:"10.440–15.660 ¥",tot:"120–180 €",est:"Stima"},
+ {city:"tokyo",n:2,from:"13/10",to:"15/10",zone:"Hamamatsucho o Shinagawa, comode per Haneda",price:"65–100 €",yen:"11.310–17.400 ¥",tot:"130–200 €",est:"Prezzi da una rilevazione di agosto 2026"}
+];
+
+var TRANS=[
+ ["Haneda → Asakusa","Treno Keikyu / Toei, diretto","600 ¥","1.200 ¥","6,90 €"],
+ ["Gita a Nikko, andata e ritorno","Treno Tobu da Asakusa","3.000 ¥","6.000 ¥","34,48 €"],
+ ["Tokyo → Kyoto","Shinkansen Nozomi","14.370 ¥","28.740 ¥","165,17 €"],
+ ["Kyoto → Hiroshima","Shinkansen (stima)","11.000 ¥","22.000 ¥","126,44 €"],
+ ["Gita a Nara, andata e ritorno","JR Nara Line","1.500 ¥","3.000 ¥","17,24 €"],
+ ["Gita a Miyajima, andata e ritorno","Treno JR e traghetto (stima)","1.200 ¥","2.400 ¥","13,79 €"],
+ ["Hiroshima → Osaka","Shinkansen (stima)","10.000 ¥","20.000 ¥","114,94 €"],
+ ["Shin-Osaka → Tokyo","Shinkansen Nozomi","12.980–14.700 ¥","25.960–29.400 ¥","149,20–168,97 €"],
+ ["Metro e bus in città, 15 giorni","Carta IC","15.000 ¥","30.000 ¥","172,41 €"]
+];
+
+var DEADLINES=[
+ {w:"Controllare la scadenza dei due passaporti",d:"2027-01-15",why:"Un rinnovo può richiedere mesi",st:"done",stl:"Controllato"},
+ {w:"Prenotare i voli: confermare biglietto unico e orario di ritorno",d:"2027-02-28",why:"Ottobre è tra i mesi più cari su questa rotta",st:"prog",stl:"Opzione scelta"},
+ {w:"Assicurazione di viaggio",d:"2027-03-07",why:"Si aggiunge alla prenotazione del volo, così copre anche l'annullamento",st:"todo",stl:"Da fare"},
+ {w:"Alloggio a Kyoto, 5 notti",d:"2027-03-31",why:"Weekend lungo per la festa dell'11/10",st:"todo",stl:"Da fare"},
+ {w:"Alloggi di Hiroshima, Osaka e Tokyo",d:"2027-04-30",why:"Weekend lungo 9-11/10: Hiroshima e Osaka si riempiono",st:"todo",stl:"Da fare"},
+ {w:"Ricontrollare la JESTA",d:"2027-07-01",why:"Per verificare che la data di lancio non sia cambiata",st:"todo",stl:"Da fare"},
+ {w:"Ordinare le 2 SIM fisiche per i telefoni",d:"2027-08-25",why:"Comprare le travSIM in estate 2027, non ora: hanno una data entro cui vanno attivate. Un mese di margine per la consegna",st:"todo",stl:"Da fare"},
+ {w:"Shinkansen Tokyo-Kyoto, Kyoto-Hiroshima, Hiroshima-Osaka e Shin-Osaka-Tokyo",d:"2027-09-07",why:"La tariffa Hayatoku 21 richiede 21 giorni di anticipo",st:"todo",stl:"Da fare"},
+ {w:"SIM in mano, Visit Japan Web, yen in contanti",d:"2027-09-25",why:"Ultime cose prima di partire",st:"todo",stl:"Da fare"}
+];
+var MESI=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
+
+/* ============ UTILITÀ ============ */
+function $(s,r){return (r||document).querySelector(s)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function cityOf(k){return CITY[k]}
+function cvar(k){return 'style="--c:'+CITY[k].c+'"'}
+function pad(n){return n<10?"0"+n:""+n}
+function daysTo(iso,from){var a=new Date(iso+"T00:00:00");var b=from||new Date();b=new Date(b.getFullYear(),b.getMonth(),b.getDate());return Math.round((a-b)/86400000)}
+function when(n){if(n<0)return "scaduta da "+(-n)+(n===-1?" giorno":" giorni");if(n===0)return "oggi";if(n===1)return "domani";if(n<60)return "tra "+n+" giorni";var m=Math.round(n/30.4);return "tra circa "+m+" mesi"}
+function eff(){return '<span class="tag t-eff">Effettivo</span>'}
+function sti(){return '<span class="tag t-sti">Stimato</span>'}
+function callout(txt,kind,icon){return '<div class="callout '+(kind||"")+'" role="note"><div class="ci" aria-hidden="true">'+(icon||"!")+'</div><p>'+txt+'</p></div>'}
+function dayHref(n){return "#g"+n}
+function dayByN(n){return DAYS[n]}
+
+/* ============ SEZIONI ============ */
+var SECTIONS=[
+ {id:"panoramica",t:"Panoramica",ic:"◎"},
+ {id:"partecipanti",t:"Partecipanti",ic:"☺"},
+ {id:"punti-aperti",t:"Punti aperti",ic:"☐"},
+ {id:"voli",t:"Voli",ic:"✈"},
+ {id:"alloggi",t:"Alloggi",ic:"⌂"},
+ {id:"itinerario",t:"Itinerario",ic:"◷"},
+ {id:"attrazioni",t:"Attrazioni",ic:"★"},
+ {id:"esperienze",t:"Esperienze",ic:"✦"},
+ {id:"trasporti",t:"Trasporti interni",ic:"⇄"},
+ {id:"budget",t:"Budget",ic:"¥"},
+ {id:"cambio",t:"Cambio valuta",ic:"€"},
+ {id:"documenti",t:"Documenti e ingresso",ic:"▤"},
+ {id:"scadenze",t:"Prenotazioni e scadenze",ic:"⏱"},
+ {id:"consigli",t:"Consigli utili",ic:"✓"},
+ {id:"link-utili",t:"Link utili",ic:"↗"}
+];
+var openCount=0;OPEN.forEach(function(t){t.items.forEach(function(i){if(!i[1])openCount++})});
+
+function head(eyebrow,title,lead){return '<div class="pagehead"><div class="eyebrow">'+eyebrow+'</div><h1>'+title+'</h1>'+(lead?'<p class="lead">'+lead+'</p>':"")+'</div>'}
+
+function viewPanoramica(){
+  var dep=daysTo("2027-09-29");
+  var next=null;DEADLINES.forEach(function(x){if(!next&&x.st!=="done"&&daysTo(x.d)>=0)next=x});
+  var nights=[["tokyo",4],["kyoto",5],["hiroshima",2],["osaka",2],["tokyo",2]];
+  var route=nights.map(function(x){var a=cityOf(x[0]);return '<a href="#alloggi" style="--c:'+a.c+';flex:'+x[1]+'" title="'+a.n+', '+x[1]+' notti"><b>'+x[1]+'</b>'+a.n+'</a>'}).join("");
+  var menu=[
+   ["punti-aperti","Punti aperti",openCount+" cose da verificare, per argomento"],["voli","Voli","Turkish Airlines via Istanbul, 2.896,86 € in due"],["alloggi","Alloggi","5 tappe, zone, fasce di prezzo, tasse di soggiorno"],
+   ["itinerario","Itinerario","18 giorni, una pagina per ogni giornata"],["attrazioni","Attrazioni",ATT.length+" posti per città, con orari, prezzi e mappe"],["trasporti","Trasporti interni","Treni, costi e bagagli"],
+   ["budget","Budget","Da 5.840 a 6.850 € per 2 persone"],["cambio","Cambio valuta","Tabelle euro e yen e convertitore"],["documenti","Documenti e ingresso","Passaporto, JESTA, Visit Japan Web, SIM dati"],["scadenze","Prenotazioni e scadenze","Il calendario di cosa prenotare e quando"]];
+  return '<div class="hero"><div class="eyebrow">Primo viaggio · budget economico</div><h1>Giappone, 29 settembre – 16 ottobre 2027</h1><p>Due adulti da Roma. Tokyo, Kyoto, Hiroshima, Osaka e ritorno a Tokyo: 15 notti in Giappone, rientro di sabato mattina per smaltire il jet lag.</p>'+
+   '<div class="count" id="count"><div><b>'+(dep>0?dep:0)+'</b><span>giorni alla partenza</span></div><div><b>15</b><span>notti</span></div><div><b>2</b><span>viaggiatori</span></div></div></div>'+
+   '<h2>Il percorso</h2><div class="route" role="img" aria-label="Notti per tappa: Tokyo 4, Kyoto 5, Hiroshima 2, Osaka 2, Tokyo 2">'+route+'</div><div class="route-legend">Notti per tappa, nell\'ordine del viaggio. Il percorso fa un anello perché sia l\'arrivo sia la partenza sono da Haneda.</div>'+
+   '<h2>In breve</h2><div class="grid g2">'+
+    '<div class="card stripe" '+cvar("volo")+'><div class="k"><span class="l">Andata</span><span class="v">Mer 29/09 · 20:00</span><span class="s">Roma FCO → Tokyo Haneda, arrivo gio 30/09 alle 19:20</span></div></div>'+
+    '<div class="card stripe" '+cvar("volo")+'><div class="k"><span class="l">Ritorno</span><span class="v">Ven 15/10 · 21:35</span><span class="s">Tokyo Haneda → Roma FCO, arrivo sab 16/10 alle 08:55</span></div></div>'+
+    '<div class="card stripe" style="--c:var(--good)"><div class="k"><span class="l">Budget previsto</span><span class="v num">5.840–6.850 €</span><span class="s num">1.016.160–1.191.900 ¥ · di cui 2.896,86 € già individuati</span></div></div>'+
+    (next?'<div class="card stripe" style="--c:var(--accent)"><div class="k"><span class="l">Prossima scadenza</span><span class="v">'+esc(next.w)+'</span><span class="s">'+pad(+next.d.slice(8))+'/'+next.d.slice(5,7)+'/'+next.d.slice(0,4)+' · '+when(daysTo(next.d))+'</span></div></div>':"")+
+   '</div>'+
+   callout("<b>Lunedì 11/10 è festa nazionale</b> (Giornata dello sport): il weekend dal 9 all'11 sarà più affollato e gli hotel più cari. Kyoto in quei giorni va prenotata presto.","","!")+
+   '<h2>Il piano, sezione per sezione</h2><div class="grid g2">'+menu.map(function(m){return '<a class="card menu-card" href="#'+m[0]+'"><span class="mt">'+m[1]+'</span><span class="md">'+m[2]+'</span></a>'}).join("")+'</div>';
+}
+
+function viewPunti(){
+  var tot=0,done=0;OPEN.forEach(function(t){t.items.forEach(function(i){tot++;if(i[1])done++})});
+  return head("Da verificare o decidere","Punti aperti",done+" chiusi su "+tot+". Le scadenze sono in Prenotazioni e scadenze.")+
+   OPEN.map(function(t,i){var d=t.items.filter(function(x){return x[1]}).length;var op=t.items.length-d;
+    return '<details class="topic" '+(op&&i<3?"open":"")+'><summary><div class="sum-main"><span class="sum-title">'+esc(t.t)+'</span></div><span class="prog">'+(op?op+" aperti":"tutto chiuso")+' · '+d+'/'+t.items.length+'</span></summary><div class="dbody"><ul class="todo">'+
+    t.items.map(function(x){return '<li class="'+(x[1]?"done":"")+'"><span class="box" aria-hidden="true">'+(x[1]?"✓":"")+'</span><span class="tx">'+esc(x[0])+(x[1]?' <span class="visually-hidden">(fatto)</span>':"")+'</span></li>'}).join("")+'</ul></div></details>'}).join("");
+}
+
+function viewVoli(){
+  function leg(lbl,fromC,fromT,toC,toT,stop,dur,dateF,dateT){
+    return '<div class="card leg"><div class="eyebrow">'+lbl+'</div><div class="legrow"><div class="apt"><b>'+fromC+'</b><span>'+dateF+' · '+fromT+'</span></div><div class="line"><span class="plane" aria-hidden="true">✈</span><i></i><span>Scalo a Istanbul <span class="st">'+stop+'</span></span><span>circa '+dur+'</span></div><div class="apt r"><b>'+toC+'</b><span>'+dateT+' · '+toT+'</span></div></div></div>'}
+  return head("Turkish Airlines · FlexFly","Voli","Il volo individuato fa scalo a Istanbul (IST) in entrambe le direzioni, in un biglietto unico. Non è ancora prenotato: da fare entro il 28/02/2027.")+
+   '<div class="grid g2">'+leg("Andata","FCO","20:00","HND","19:20","2 h 30","16 h 20","Mer 29/09","Gio 30/09")+leg("Ritorno","HND","21:35","FCO","08:55","2 h 35","18 h 20","Ven 15/10","Sab 16/10")+'</div>'+
+   '<p style="margin-top:14px;color:var(--muted)">Per confronto, il diretto Roma–Haneda di <a href="https://www.ita-airways.com/it_it/offerte/tutte-le-offerte/offer-detail.html?from=ROM&amp;to=TYO">ITA Airways</a> è giornaliero: FCO 14:55 → HND 10:25 del giorno dopo all\'andata (12 h 30), HND 12:40 → FCO 20:25 al ritorno (14 h 45). Il volo scelto dura qualche ora in più per lo scalo.</p>'+
+   '<h2>Prezzo '+eff()+'</h2><div class="card"><div class="kpis" style="margin-bottom:6px"><div><div class="k"><span class="l">Totale per 2 persone</span><span class="v num">2.896,86 €</span><span class="s num">504.054 ¥ · trovato il 12/12/2026</span></div></div><div><div class="k"><span class="l">Per persona</span><span class="v num">1.448 €</span><span class="s">tutto compreso</span></div></div></div><hr class="sep"><div class="rows">'+
+     row("Voli, 2 persone","2.538,00 €","441.612 ¥")+row("Tasse","178,96 €","31.139 ¥")+row("Assicurazione di viaggio","179,90 €","31.303 ¥","annullamento, spese mediche, bagaglio, ritardo")+
+     '<div class="rrow total"><div class="rl">Totale</div><div class="ra amt">2.896,86 €<small>504.054 ¥</small></div></div></div></div>'+
+   '<p style="margin-top:12px">Voli e tasse da soli costano 2.716,96 €. Nel budget conto 1.358 € a persona per voli e tasse e 90 € per l\'assicurazione. La tassa di uscita dal Giappone, salita a 3.000 ¥ a persona dal 1° luglio 2026 (<a href="https://www.mlit.go.jp/kankocho/content/001996466.pdf">Japan Tourism Agency</a>), è quasi certamente nel prezzo: tra le tasse da 178,96 € ci sono oneri aeroportuali internazionali 20 €, oneri della struttura per i passeggeri 33,76 € (probabile PSFC di Haneda) e una tariffa di sicurezza di 34,34 € per 2, circa 6.000 ¥, cioè 3.000 ¥ a persona. Da riconfermare sul biglietto elettronico (codice TK).</p>'+
+   '<p>Orientamento: ITA pubblicizza il diretto Roma–Tokyo da circa 947 € a persona andata e ritorno; secondo <a href="https://www.kayak.it/voli/Roma-ROM/Internazionale-di-Tokyo-HND">Kayak</a> ottobre è tra i mesi più cari su questa rotta.</p>'+
+   '<h2>Cosa include</h2><div class="card"><ul class="todo plain"><li><span class="tx">Turkish Airlines, Roma FCO → Istanbul → Tokyo HND, scalo di 2 h 30; ritorno HND → Istanbul → FCO, scalo di 2 h 35.</span></li><li><span class="tx">Tariffa Economy FlexFly, per ciascuno: 1 bagaglio a mano da 8 kg e 2 bagagli in stiva da 23 kg, posto riservato, cambio volo e ristoro inclusi.</span></li><li><span class="tx">Rimborso in caso di cancellazione con trattenuta di 150 €.</span></li></ul></div>'+
+   '<h2>Assicurazione</h2><p>La polizza da 179,90 € per 2 è XCover, venduta da Turkish Airlines: copre bene le spese mediche, ma annullamento e bagaglio hanno limiti bassi rispetto al viaggio, che costa quasi 2.900 € di soli voli e tasse. Dati dalla <a href="https://www.xcover.com/it/pds/J99EU-UMDWH-INS?policy_type=comprehensive_travel_insurance_v9&amp;quote_id=a89d6f0c-20a2-4830-bd8d-f140f7bece20">pagina della polizza</a>; IPID e DIP Danni non sono stati letti.</p>'+
+   '<div class="card"><div class="rows">'+INS.map(function(r){return '<div class="rrow"><div class="rl">'+r[0]+'</div><div class="ra">'+r[1]+'<small>Franchigia: '+r[2]+'</small></div></div>'}).join("")+'</div></div>'+
+   '<h3 style="margin:18px 0 8px">Punti deboli</h3><div class="card"><ul class="todo">'+INSW.map(function(t){return '<li><span class="box" aria-hidden="true">!</span><span class="tx">'+t+'</span></li>'}).join("")+'</ul></div>'+
+   callout("Il certificato riporterà i limiti definitivi: da controllare dopo l'acquisto, insieme alla trattenuta di 150 € (a persona o per prenotazione). Vedi <a href=\"#punti-aperti\">Punti aperti</a>.","info","i");
+}
+var INS=[["Spese mediche","5.000.000 €","50 €"],["Cure dentistiche d'emergenza","250 €","15%"],["Indennità ospedaliera","200 €, 20 € ogni 24 ore","nessuna"],["Cancellazione o interruzione del viaggio","1.000 €","15%, minimo 25 € e massimo 75 €"],["Mancata partenza","750 €","15%"],["Partenza ritardata (oltre 12 ore)","250 €, 25 € ogni 12 ore","nessuna"],["Bagaglio in ritardo","150 €","nessuna"],["Bagaglio personale","1.000 €, 300 € per oggetto e per oggetti di valore, 250 € per gadget","15%"]];
+var INSW=["Il limite di annullamento è 1.000 €: se uno dei due si ammala prima della partenza, il rimborso copre solo una parte dei voli. Non è chiaro se il limite sia a persona.","Le condizioni mediche preesistenti sono escluse, comprese cure o farmaci regolari negli ultimi 12 mesi.","Il ritardo del volo è coperto solo oltre 12 ore e non per terremoti, tsunami ed eruzioni vulcaniche, rischi presenti in Giappone.","Nell'annullamento non sono rimborsate le tasse aeroportuali di partenza.","Non sono coperti gli infortuni in moto, e-scooter ed e-bike.","Il sinistro deve avvenire dopo l'acquisto; la copertura medica parte alla data di inizio viaggio."];
+function row(l,a,y,sub){return '<div class="rrow"><div class="rl">'+l+(sub?'<small>'+sub+'</small>':"")+'</div><div class="ra amt">'+a+(y?'<small>'+y+'</small>':"")+'</div></div>'}
+
+function viewAlloggi(){
+  return head("5 tappe · 15 notti","Alloggi","Con budget economico si punta su business hotel con bagno privato. Nessun alloggio è ancora scelto.")+
+   '<div class="grid">'+STAYS.map(function(s){var c=cityOf(s.city);
+    return '<div class="card stay stripe" style="--c:'+c.c+'"><div class="nbox"><div class="nights">'+s.n+'</div><small>'+(s.n===1?"notte":"notti")+'</small></div><div class="body"><h3>'+c.n+'</h3><div class="num" style="color:var(--muted);font-size:.92rem">Check-in '+s.from+' → check-out '+s.to+'</div><p style="margin:8px 0 0">'+s.zone+'</p>'+
+    '<div class="meta"><span class="tag t-todo">Da cercare</span><span class="tag t-sti">Stimato</span></div><div class="rows">'+row("Camera doppia a notte",s.price,s.yen)+row("Totale tappa",s.tot,"")+'</div><div style="font-size:.85rem;color:var(--muted)">'+s.est+'</div></div></div>'}).join("")+'</div>'+
+   '<h2>Zone candidate (da valutare)</h2><div class="card stripe" style="--c:var(--tokyo)"><h3>Tokyo: Shinjuku Sud</h3><div class="meta" style="margin:8px 0"><span class="tag t-todo">Da valutare</span></div><p style="margin:0">Spunto dal <a href="https://www.instagram.com/reel/Df9g8aRqiAa/" target="_blank" rel="noopener">reel Instagram: Tokyo in 4 giorni</a>: meno caos rispetto al resto di Shinjuku e ottimi collegamenti. Da verificare: prezzi (non rilevati), distanza da Haneda rispetto ad Asakusa, e che il Romancecar per Hakone parte da Shinjuku (comodo il giorno 5).</p></div><div class="card stripe" style="--c:var(--kyoto);margin-top:12px"><h3>Kyoto: Kawaramachi</h3><div class="meta" style="margin:8px 0"><span class="tag t-todo">Da valutare</span></div><p style="margin:0">Spunto dal <a href="https://www.instagram.com/reel/DgPkFw5q7s-/" target="_blank" rel="noopener">reel Instagram: Kyoto in 3 giorni</a>: dormire vicino a Kawaramachi, al centro di tutto. Da verificare: prezzi (non rilevati) e confronto con la zona già ipotizzata, vicino alla stazione di Kyoto o a Shijo-Karasuma. Kawaramachi è sulla stessa area di Shijo, vicino a Gion, Nishiki e Pontocho.</p></div><p style="margin-top:14px">Prezzi di Tokyo: un business hotel economico costa 70–110 dollari a notte, e le zone più convenienti sono Ueno, Asakusa e Ikebukuro (<a href="https://discover.shopback.com/travel/hotels/tokyo">ShopBack</a>). Le altre cifre sono stime da verificare con le ricerche reali.</p>'+
+   callout("<b>Kyoto va prenotata presto</b> (entro 31/03/2027): il weekend lungo della festa dell'11/10 riempie gli alberghi. Hiroshima e Osaka vanno prenotate entro 30/04/2027: nello stesso weekend lungo gli alberghi si riempiono.","","!")+
+   '<h2>Tasse di soggiorno</h2><p>Si pagano in hotel, a persona e a notte. A Kyoto, da marzo 2026, sono 400 ¥ a persona per camere tra 6.000 e 19.999 ¥ a persona (<a href="https://kyoto.travel/en/news/tax-change/">Kyoto City Tourism</a>). A Tokyo e Osaka sono di poche centinaia di yen o nulle per le camere economiche.</p>'+
+   '<h2>Criteri di scelta</h2><div class="card"><ul class="todo"><li><span class="box" aria-hidden="true">1</span><span class="tx"><b>Cancellazione gratuita:</b> si prenota subito e si cambia se si trova di meglio.</span></li><li><span class="box" aria-hidden="true">2</span><span class="tx"><b>Camere piccole:</b> una doppia economica misura spesso 12–15 m², meglio controllare le dimensioni.</span></li><li><span class="box" aria-hidden="true">3</span><span class="tx"><b>Vicino ai treni:</b> a meno di 5 minuti a piedi da una stazione della metro o della JR.</span></li><li><span class="box" aria-hidden="true">4</span><span class="tx"><b>Lavanderia:</b> lavatrice a gettoni in almeno un alloggio a metà viaggio, per partire con meno bagaglio.</span></li></ul></div>';
+}
+
+function viewItinerario(){
+  return head("18 giorni · prima bozza","Itinerario","Il percorso fa un anello Tokyo → Kyoto → Hiroshima → Osaka → Tokyo, con Nikko, Nara e Miyajima in giornata. Ogni giorno si può spostare o sostituire. Tocca un giorno per aprirne la pagina.")+
+   callout("<b>Lunedì 11/10 è festa nazionale</b>: il weekend dal 9 all'11 sarà più affollato e gli hotel più cari. L'11/10 coincide con il trasferimento da Hiroshima a Osaka: prenotare per tempo il posto sullo shinkansen.","","!")+
+   mapBlock()+
+   DAYS.map(function(d){var c=cityOf(d.city);return '<a class="dayrow" href="'+dayHref(d.n)+'" '+cvar(d.city)+'><div class="dn"><b>'+d.n+'</b><span>giorno</span></div><div class="dm"><div class="tt">'+d.w.slice(0,3)+' '+d.d+' · '+(d.city==="volo"||d.n===17?esc(d.sleep.split(" (")[0]):c.n)+'</div><div class="pp">'+esc(d.plan)+'</div></div></a>'}).join("");
+}
+
+var LAND=[[134.1,35.6],[135.2,35.75],[136.0,35.65],[136.7,36.2],[136.8,37.0],[137.2,37.4],[137.6,37.9],[138.5,38.2],[141.5,38.2],[141.0,37.6],[140.9,36.9],[140.6,36.2],[140.85,35.7],[140.3,35.3],[139.9,34.95],[139.85,35.5],[139.65,35.15],[139.1,35.15],[138.85,34.62],[138.2,34.62],[137.0,34.6],[136.9,34.8],[136.8,34.3],[136.3,34.0],[135.8,33.5],[135.1,33.8],[135.1,34.3],[135.4,34.6],[135.0,34.65],[134.6,34.7],[134.1,34.75],[133.3,34.4],[132.4,34.25],[131.5,33.95],[131.1,34.1],[131.3,34.7],[132.2,35.1],[133.2,35.5]];
+var STOPS=[
+ {n:"Tokyo",sub:"4 + 2 notti",lo:139.77,la:35.68,c:"tokyo",h:"#g1",dx:0,dy:-24,a:"middle"},
+ {n:"Nikko",sub:"gita",lo:139.6,la:36.75,c:"tokyo",h:"#g4",dx:20,dy:6,a:"start",small:1},
+ 
+ {n:"Kyoto",sub:"5 notti",lo:135.77,la:35.01,c:"kyoto",h:"#g5",dx:-20,dy:-12,a:"end"},
+ {n:"Nara",sub:"gita",lo:135.83,la:34.68,c:"kyoto",h:"#g8",dx:20,dy:8,a:"start",small:1},
+ {n:"Osaka",sub:"2 notti",lo:135.5,la:34.69,c:"osaka",h:"#g12",dx:10,dy:44,a:"middle"},
+ {n:"Hiroshima",sub:"2 notti",lo:132.46,la:34.4,c:"hakone",h:"#g10",dx:20,dy:38,a:"start"}
+];
+function spuntoReel(){
+  var li=function(a){return '<ul style="margin:0 0 8px;padding-left:1.1rem">'+a.map(function(x){return '<li style="margin-bottom:6px">'+x+'</li>'}).join('')+'</ul>'};
+  var dd=function(t,s,b){return '<details><summary><div class="sum-main"><span class="sum-title">'+t+'</span><span class="sum-tags"><span class="tag t-todo">'+s+'</span></span></div></summary><div class="dbody">'+li(b)+'</div></details>'};
+  return '<h2>Spunti</h2><details class="citygroup" style="--c:var(--tokyo)"><summary><div class="sum-main"><span class="sum-title">Spunto: Tokyo in 4 giorni (reel)</span><span class="sum-tags"><span class="tag t-todo">Da confrontare col piano</span><span class="tag t-alt">Instagram</span></span></div></summary><div class="dbody">'+
+   '<p>Da <a href="https://www.instagram.com/reel/Df9g8aRqiAa/" target="_blank" rel="noopener">reel Instagram: Tokyo in 4 giorni</a> (salvato il 15/12/2026). Trascrizione incollata dall’utente: «Tokyo non è grande, è enorme! Se sbagli i quartieri, metà del viaggio la passi in metro.» Base consigliata: Shinjuku Sud, meno caos e ottimi collegamenti (vedi <a href="#alloggi">Alloggi</a>).</p>'+
+   dd('Giorno 1: Tokyo antica, poi elettrica','Asakusa, Ueno, Akihabara',['Senso-ji all’alba.','Yanaka.','I torii del santuario di Nezu.','La sera Akihabara.','Nel nostro piano: Senso-ji e Akihabara sono già nel giorno 2 (01/10), Yanaka nel giorno 15 (14/10). Nezu non c’è ancora.'])+
+   dd('Giorno 2: Meiji, Shibuya e dintorni','Shibuya, Harajuku',['Meiji Jingu.','Takeshita Dori.','Nakameguro.','Tramonto sullo Shibuya Sky.','Nel nostro piano: Meiji, Takeshita e Shibuya sono già nel giorno 3 (02/10). Nakameguro e lo Shibuya Sky (terrazza a pagamento, da verificare) non ci sono.'])+
+   dd('Giorno 3: colazione, tempio, arte digitale, cena storica','Tsukiji, Ningyocho',['Colazione al mercato di Tsukiji. Attenzione: D è allergico a molluschi e crostacei, molte bancarelle sono di pesce, da scegliere con cura.','Un tempio che sembra arrivato dall’India: probabilmente Tsukiji Hongwanji (da verificare).','teamLab (nel video senza altri dettagli): da noi teamLab Borderless è tra le attrazioni «Da collocare».','Cena in un locale del 1895 a Ningyocho (nome non detto nel video, da cercare). Anche qui controllare i menu per l’allergia.'])+
+   dd('Giorno 4: gatti, vintage, brindisi','Gotokuji, Kichijoji, Golden Gai',['I gatti del tempio di Gotokuji.','Il vintage di Shimokitazawa.','Kichijoji.','Ultimo brindisi nel Golden Gai.','Nel nostro piano: Shimokitazawa è nel giorno 15 (14/10). Gotokuji, Kichijoji e Golden Gai (a Shinjuku, vicino a Omoide Yokocho) non ci sono.'])+
+   '<p style="color:var(--muted);font-size:.9rem">Il piano ha solo 4 notti a Tokyo all’inizio e 2 alla fine: gli spunti non sono stati inseriti nei giorni, servono a scegliere cosa aggiungere o sostituire.</p></div></details>';
+}
+function spuntoKyoto(){
+  var li=function(a){return "<ul style=\"margin:0 0 8px;padding-left:1.1rem\">"+a.map(function(x){return "<li style=\"margin-bottom:6px\">"+x+"</li>"}).join("")+"</ul>"};
+  var dd=function(t,s,b){return "<details><summary><div class=\"sum-main\"><span class=\"sum-title\">"+t+"</span><span class=\"sum-tags\"><span class=\"tag t-todo\">"+s+"</span></span></div></summary><div class=\"dbody\">"+li(b)+"</div></details>"};
+  return "<details class=\"citygroup\" style=\"--c:var(--kyoto)\"><summary><div class=\"sum-main\"><span class=\"sum-title\">Spunto: Kyoto in 3 giorni (reel)</span><span class=\"sum-tags\"><span class=\"tag t-todo\">Da confrontare col piano</span><span class=\"tag t-alt\">Instagram</span></span></div></summary><div class=\"dbody\">"+
+   "<p>Da <a href=\"https://www.instagram.com/reel/DgPkFw5q7s-/\" target=\"_blank\" rel=\"noopener\">reel Instagram: Kyoto in 3 giorni</a> (salvato il 15/12/2026). Il consiglio: se sbagli l’ordine passi più tempo sui bus che nei templi, quindi 3 giorni, 3 zone. Prima regola: dormire vicino a Kawaramachi, al centro di tutto (vedi <a href=\"#alloggi\">Alloggi</a>).</p>"+
+   dd("Giorno 1: Higashiyama e Gion","Kiyomizu, Gion",["Kiyomizu-dera appena apre, poi giù tra Sannenzaka e Ninenzaka.","Passare dal santuario Yasaka e arrivare a Gion quando si accendono le lanterne.","Nel nostro piano: Kiyomizu-dera e Sannenzaka sono nel giorno 6 (05/10), Gion la sera del giorno 5 (04/10). Il santuario Yasaka non c’è ancora."])+
+   dd("Giorno 2: Arashiyama e Kinkaku-ji","Adachino, Tenryu-ji",["Saltare la solita foresta di bambù e andare all’Adachino Nembutsu-ji, il bosco di bambù che quasi nessuno conosce.","Poi Tenryu-ji, il ponte Togetsukyo e nel pomeriggio il Kinkaku-ji.","Nel nostro piano: Tenryu-ji, Kinkaku-ji e il bosco di bambù sono nel giorno 7 (06/10). Adachino Nembutsu-ji e il ponte Togetsukyo non ci sono: Adachino potrebbe sostituire il bosco classico."])+
+   dd("Giorno 3: alba, mercato, matcha, sera sul fiume","Fushimi Inari, Pontocho",["Fushimi Inari quasi vuoto all’alba, poi il mercato Nishiki.","Un matcha a Uji, il fiume Kamo e Pontocho di sera.","Nel nostro piano: Fushimi Inari è nel giorno 6 (05/10) e Nishiki nel giorno 9 (08/10). Uji, il fiume Kamo e Pontocho non ci sono."])+
+   "<p style=\"color:var(--muted);font-size:.9rem\">Le attrazioni mancanti sono in Attrazioni, Kyoto, come «Da collocare». L’itinerario non è stato cambiato: serve a scegliere cosa aggiungere o sostituire. L’etichetta per Gion è in <a href=\"#consigli\">Consigli utili</a>.</p></div></details>";
+}
+function mapBlock(){
+  var P=function(lo,la){return [(lo-131.0)*66,(37.7-la)*123]};
+  var S={};STOPS.forEach(function(s){var p=P(s.lo,s.la);s.x=p[0];s.y=p[1];S[s.n]=s});
+  var f=function(v){return v.toFixed(0)};
+  var land="M"+LAND.map(function(q){var p=P(q[0],q[1]);return f(p[0])+","+f(p[1])}).join("L")+"Z";
+  var T,K,O,N,H,Nk;T=S.Tokyo;K=S.Kyoto;O=S.Osaka;N=S.Nara;H=S.Hiroshima;Nk=S.Nikko;
+  var halo="paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;";
+  var legs=
+   '<path d="M'+f(T.x)+","+f(T.y)+"Q445,255 "+f(K.x)+","+f(K.y)+'" style="stroke:var(--ink);stroke-width:4;fill:none;stroke-linecap:round"/>'+
+   '<path d="M'+f(K.x)+","+f(K.y)+"L"+f(H.x)+","+f(H.y)+'" style="stroke:var(--ink);stroke-width:4;fill:none;stroke-linecap:round"/>'+
+   '<path d="M'+f(H.x)+","+f(H.y)+"Q200,420 "+f(O.x)+","+f(O.y)+'" style="stroke:var(--ink);stroke-width:4;fill:none;stroke-linecap:round"/>'+
+   '<path d="M'+f(O.x)+","+f(O.y)+"Q470,345 "+f(T.x)+","+f(T.y)+'" style="stroke:var(--ink);stroke-width:4;fill:none;stroke-linecap:round"/>';
+  var trips=[[T,Nk],[K,N]].map(function(p){return '<path d="M'+f(p[0].x)+","+f(p[0].y)+"L"+f(p[1].x)+","+f(p[1].y)+'" style="stroke:var(--ink);stroke-width:3;fill:none;stroke-dasharray:7 6;stroke-linecap:round;opacity:.65"/>'}).join("");
+  var tx=function(x,y,t,a,sz){return '<text x="'+f(x)+'" y="'+f(y)+'" text-anchor="'+(a||"middle")+'" style="'+halo+'fill:var(--muted);font-size:'+(sz||15)+'px;font-weight:500">'+t+'</text>'};
+  var legl=tx(446,250,"Shinkansen Nozomi")+tx(465,356,"Shinkansen Nozomi")+tx(200,372,"Shinkansen");
+  var marks=STOPS.map(function(s){
+    var r=s.small?10:14;
+    return '<a href="'+s.h+'" aria-label="'+s.n+', '+s.sub+': apri il giorno"><circle cx="'+f(s.x)+'" cy="'+f(s.y)+'" r="'+r+'" style="fill:var(--'+s.c+');stroke:var(--card);stroke-width:4"/>'+
+     '<circle cx="'+f(s.x)+'" cy="'+f(s.y)+'" r="26" style="fill:transparent"/>'+
+     '<text x="'+f(s.x+s.dx)+'" y="'+f(s.y+s.dy)+'" text-anchor="'+s.a+'" style="'+halo+'fill:var(--ink);font-size:'+(s.small?17:21)+'px;font-weight:700">'+s.n+' <tspan style="font-weight:500;fill:var(--muted);font-size:'+(s.small?15:17)+'px">&#183; '+s.sub+'</tspan></text></a>'}).join("");
+  var sea=tx(120,60,"Mar del Giappone","start",17)+tx(560,470,"Oceano Pacifico","middle",17);
+  var svg='<svg viewBox="0 0 710 530" role="img" aria-label="Mappa stilizzata dell itinerario: Tokyo, Hakone, Kyoto, Osaka e di nuovo Tokyo, con le gite a Nikko, Nara e Himeji" xmlns="http://www.w3.org/2000/svg"><rect width="710" height="530" style="fill:color-mix(in srgb,var(--tokyo) 8%,var(--card))"/>'+
+    '<path d="'+land+'" style="fill:color-mix(in srgb,var(--hakone) 12%,var(--card));stroke:color-mix(in srgb,var(--ink) 28%,var(--card));stroke-width:3;stroke-linejoin:round"/>'+sea+trips+legs+legl+marks+'</svg>';
+  var chips=[["Tokyo","tokyo","#g1","giorni 1-4"],["Kyoto","kyoto","#g5","giorni 5-9"],["Hiroshima","hakone","#g10","giorni 10-11"],["Osaka","osaka","#g12","giorni 12-13"],["Tokyo","tokyo","#g14","giorni 14-15"]].map(function(c){return '<a class="attlink" style="--c:var(--'+c[1]+')" href="'+c[2]+'">'+c[0]+' &#183; '+c[3]+'</a>'}).join("");
+  var tr=[["Tokyo &rarr; Kyoto","Shinkansen Nozomi","14.370 &yen;"],["Kyoto &rarr; Hiroshima","Shinkansen, circa 1 ora e 40 (stima)","11.000 &yen;"],["Hiroshima &rarr; Osaka","Shinkansen, circa 1 ora e mezza (stima)","10.000 &yen;"],["Osaka &rarr; Tokyo","Shinkansen Nozomi da Shin-Osaka","12.980-14.700 &yen;"]].map(function(r){return '<div class="rrow"><div class="rl"><b>'+r[0]+'</b><small>'+r[1]+'</small></div><div class="ra amt">'+r[2]+'<small>a persona</small></div></div>'}).join("");
+  return '<div class="card mapwrap" style="padding:10px"><div class="svgbox">'+svg+'</div><div style="font-size:.82rem;color:var(--muted);padding:8px 6px 2px">Mappa stilizzata, non in scala. Linea piena: spostamenti tra le tappe. Linea tratteggiata: gite in giornata. Tocca una tappa per aprire il suo giorno.</div>'+
+   '<div class="chips" style="margin:10px 4px 4px">'+chips+'</div>'+
+   '<a class="btn" style="margin:6px 4px 4px" href="https://www.google.com/maps/dir/Tokyo,+Japan/Kyoto,+Japan/Hiroshima,+Japan/Osaka,+Japan/Tokyo,+Japan/" target="_blank" rel="noopener">Apri il percorso su Google Maps &#8599;</a></div>'+
+   spuntoReel()+spuntoKyoto()+'<h2>Spostamenti tra le tappe</h2><div class="card"><div class="rows">'+tr+'</div></div><h2>Giorno per giorno</h2>';
+}
+
+function attrDetail(a,open){
+  var g=GROUPS.filter(function(x){return x.id===a.g})[0];
+  var tags=a.tags.map(function(t){return '<span class="tag t-kind">'+esc(t)+'</span>'}).join("")+'<span class="tag t-city" style="--c:'+cityOf(g.city).c+'">'+(a.day!==null?"Giorno "+a.day:(a.unpl?"Da collocare":"Facoltativo"))+'</span>'+(a.alt?'<span class="tag t-alt">Alternativa</span>':"")+(a.book?'<span class="tag t-book">Prenotare '+esc(a.book)+(a.book==="3 sett."?" prima":"")+'</span>':"");
+  var site=(a.site?'<a href="'+a.site[0]+'">'+a.site[1]+'</a>':(a.more?"":esc(a.siteNote)))+(a.more?(a.site?" · ":"")+a.more.map(function(m){return '<a href="'+m[0]+'">'+esc(m[1])+'</a>'}).join(" · "):"");
+  return '<details class="attr" id="att-'+a.id+'" '+(open?"open":"")+'><summary><div class="sum-main"><span class="sum-title">'+esc(a.name)+'</span><span class="sum-tags"><span style="color:var(--muted);font-size:.88rem">'+esc(a.type)+'</span>'+tags+'</span></div></summary><div class="dbody">'+(a.img?'<img src="'+a.img+'" alt="'+esc(a.name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" style="display:block;max-width:100%;max-height:220px;border-radius:10px;margin:0 0 10px">':"")+'<dl>'+
+   '<div class="drow"><dt>Orari</dt><dd>'+esc(a.hours)+'</dd></div><div class="drow"><dt>Prezzi</dt><dd>'+esc(a.price)+'</dd></div><div class="drow"><dt>Sito</dt><dd>'+site+'</dd></div><div class="drow"><dt>Mappa</dt><dd><a href="'+MAPS+a.mq+'">'+esc(a.ml)+'</a></dd></div>'+(a.ig?'<div class="drow"><dt>Instagram</dt><dd><a href="'+a.ig[0]+'">'+esc(a.ig[1])+'</a></dd></div>':"")+'<div class="drow"><dt>Foto</dt><dd><a href="https://www.google.com/search?tbm=isch&amp;q='+encodeURIComponent(a.name+" "+cityOf(g.city).n)+'">immagini di '+esc(a.name.split(",")[0])+' (ricerca Google Immagini)</a></dd></div><div class="drow"><dt>Note</dt><dd>'+esc(a.note)+'</dd></div></dl></div></details>';
+}
+
+var attCities=[],attTags=[],attQ="",ATTP="",ATTN=0;
+function attSum(){var p=[];if(attCities.length)p.push("Città: "+attCities.map(function(c){return CITY[c].n}).join(", "));if(attTags.length)p.push("Tag: "+attTags.join(", "));if(attQ.trim())p.push("Nome: «"+attQ.trim()+"»");
+  return '<p class="rsum" style="margin:6px 0 12px">'+(p.length?'<b>Filtri attivi</b> · '+esc(p.join(" · "))+' · '+ATTN+' di '+ATT.length+' attrazioni':'Nessun filtro: '+ATT.length+' attrazioni. Usa il pulsante Filtri in basso a destra per cercare per città, tag o nome.')+'</p>'}
+function attBtns(){var n=attCities.length+attTags.length+(attQ.trim()?1:0);var f=$("#fab");if(f)f.textContent="Filtri"+(n?" ("+n+")":"");var s=$("#fshow");if(s)s.textContent="Mostra "+ATTN+(ATTN===1?" risultato":" risultati")}
+var ALLTAGS=(function(){var m={};ATT.forEach(function(a){a.tags.forEach(function(t){m[t]=(m[t]||0)+1})});return Object.keys(m).sort(function(x,y){return x.localeCompare(y,"it")}).map(function(k){return [k,m[k]]})})();
+function nrm(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
+function gcity(a){return GROUPS.filter(function(g){return g.id===a.g})[0].city}
+function attMatch(a){
+  if(attCities.length&&attCities.indexOf(gcity(a))<0)return false;
+  if(attTags.length&&!a.tags.some(function(t){return attTags.indexOf(t)>-1}))return false;
+  var q=nrm(attQ.trim());
+  if(q&&nrm(a.name).indexOf(q)<0)return false;
+  return true}
+function attRefresh(full){var t=document.createElement("div");t.innerHTML=viewAttrazioni();
+  var l=$("#attlist");if(l){l.innerHTML=t.querySelector("#attlist").innerHTML;$("#attsum").innerHTML=t.querySelector("#attsum").innerHTML}
+  var pb=$("#fbody");if(pb){if(full){var s0=pb.scrollTop;pb.innerHTML=ATTP;pb.scrollTop=s0}else{var t2=document.createElement("div");t2.innerHTML=ATTP;$("#ptags").innerHTML=t2.querySelector("#ptags").innerHTML}}
+  attBtns()}
+function viewAttrazioni(openId){if(openId){attCities=[];attTags=[];attQ=""}
+  var cities=[["tutte","Tutte"],["tokyo","Tokyo e gite"],["hakone","Hakone"],["kyoto","Kyoto e Nara"],["osaka","Osaka e Himeji"],["hiroshima","Hiroshima e Miyajima"]];
+  var cc=cities.map(function(c){var on=c[0]==="tutte"?!attCities.length:attCities.indexOf(c[0])>-1;return '<button class="chip" type="button" data-f="'+c[0]+'" aria-pressed="'+on+'">'+c[1]+'</button>'}).join("");
+  var tc=ALLTAGS.map(function(t){return '<button class="chip" type="button" data-t="'+esc(t[0])+'" aria-pressed="'+(attTags.indexOf(t[0])>-1)+'" style="min-height:34px;padding:4px 11px;font-size:.84rem">'+esc(t[0])+' ('+t[1]+')</button>'}).join("");
+  var shown=ATTN=ATT.filter(attMatch).length;
+  var chips=ATTP='<div id="attfilters"><div class="fl">Città (una o più)</div><div class="chips" role="group" aria-label="Filtra per città">'+cc+'</div><div class="fl">Tag (basta uno)</div><div class="chips" role="group" aria-label="Filtra per tag">'+tc+'</div></div><div class="fl">Nome</div><div class="inrow" style="margin-bottom:8px"><input id="attq" class="inp" type="search" placeholder="Cerca per nome, per esempio Meiji" autocomplete="off" value="'+esc(attQ).replace(/"/g,"&quot;")+'"><button class="chip" type="button" data-clear="1">Azzera filtri</button></div><p id="attcount" class="rsum" style="margin:0 0 12px">'+shown+' di '+ATT.length+' attrazioni</p>';
+  var tcount={};ATT.filter(function(a){var q=nrm(attQ.trim());return (!attCities.length||attCities.indexOf(gcity(a))>-1)&&(!q||nrm(a.name).indexOf(q)>-1)}).forEach(function(a){a.tags.forEach(function(t){tcount[t]=(tcount[t]||0)+1})});
+  tc=ALLTAGS.filter(function(t){return tcount[t[0]]||attTags.indexOf(t[0])>-1}).map(function(t){return '<button class="chip" type="button" data-t="'+esc(t[0])+'" aria-pressed="'+(attTags.indexOf(t[0])>-1)+'" style="min-height:34px;padding:4px 11px;font-size:.84rem">'+esc(t[0])+' ('+(tcount[t[0]]||0)+')</button>'}).join("");
+  ATTP='<div class="fl">Città (una o più)</div><div class="chips" role="group" aria-label="Filtra per città">'+cc+'</div><div class="fl">Nome</div><div class="inrow" style="margin-bottom:12px"><input id="attq" class="inp" type="search" placeholder="Cerca per nome, per esempio Meiji" autocomplete="off" value="'+esc(attQ).replace(/"/g,"&quot;")+'"></div><div class="fl">Tag (basta uno; mostro solo quelli con risultati)</div><div class="chips" id="ptags" role="group" aria-label="Filtra per tag">'+tc+'</div>';
+  var out=GROUPS.map(function(g){
+    var list=ATT.filter(function(a){return a.g===g.id&&attMatch(a)});if(!list.length)return "";
+    var hasOpen=openId&&list.some(function(a){return a.id===openId});
+    return '<details class="citygroup" '+cvar(g.city)+' '+""+(hasOpen?" open":"")+'><summary><div class="sum-main"><span class="sum-title">'+g.title+'</span><span style="color:var(--muted);font-size:.88rem">'+list.length+' attrazioni</span></div></summary><div class="dbody">'+list.map(function(a){return attrDetail(a,a.id===openId)}).join("")+'</div></details>'}).join("");
+  return head(ATT.length+" posti, una città per voce","Attrazioni","Apri una città e poi un'attrazione. Orari e prezzi sono quelli letti sui siti ufficiali il 12/12/2026; dove c'è scritto «da verificare» il dato va controllato vicino alla partenza. Prezzi in yen per persona, con l'equivalente in euro a 174 ¥ per 1 €.")+
+   callout("Giorni della settimana del viaggio: lun 04/10 e lun 11/10 (festa nazionale), mar 05/10 e 12/10.","info","i")+'<div id="attsum">'+attSum()+'</div><div id="attlist">'+(out||'<div class="card"><p style="margin:0;color:var(--muted)">Nessuna attrazione con questi filtri.</p></div>')+'</div>';
+}
+
+function viewGiorno(n){
+  var d=DAYS[n],c=cityOf(d.city);
+  var bar='<div class="daybar" aria-label="Scegli il giorno">'+DAYS.map(function(x){return '<a href="'+dayHref(x.n)+'" '+cvar(x.city)+(x.n===n?' class="on" aria-current="page"':"")+' aria-label="Giorno '+x.n+', '+x.d+'">'+x.n+'</a>'}).join("")+'</div>';
+  var h='<a href="#itinerario" style="font-size:.9rem">← Tutti i giorni</a><div style="height:10px"></div>'+bar+
+   '<div class="dayhead" '+cvar(d.city)+'><div class="row"><div class="big">'+d.n+'</div><div><div class="eyebrow">Giorno '+d.n+' · '+d.w+' '+d.d+'/2027</div><h1 style="font-size:clamp(1.5rem,4vw,2rem)">'+(d.city==="volo"?(d.n===17?"Rientro a casa":d.tab):c.n+" · "+d.tab)+'</h1></div></div></div>'+
+   '<div class="grid g2" style="margin-top:14px"><div class="card"><div class="k"><span class="l">Dove dormite</span><span class="s" style="color:var(--ink);font-size:1rem">'+esc(d.sleep)+'</span></div></div><div class="card"><div class="k"><span class="l">Programma</span><span class="s" style="color:var(--ink);font-size:1rem">'+esc(d.plan)+'</span></div></div></div>';
+  if(d.warn)h+=callout("<b>Attenzione:</b> "+esc(d.warn),"","!");
+  if(d.att&&d.att.length){h+='<h2>Cosa vedere</h2><div class="chips" style="margin-top:0">'+d.att.map(function(id){return '<a class="attlink" '+cvar(d.city)+' href="#a-'+id+'">'+esc(AT[id].name.split(",")[0])+'</a>'}).join("")+'</div>';
+    h+=d.att.map(function(id){return attrDetail(AT[id],false)}).join("")}
+  if(d.alt&&d.alt.length){h+='<h2>In alternativa</h2>'+d.alt.map(function(id){return attrDetail(AT[id],false)}).join("")}
+  if(d.todo&&d.todo.length){h+='<h2>Da fare</h2><div class="card"><ul class="todo">'+d.todo.map(function(t){return '<li><span class="box" aria-hidden="true"></span><span class="tx">'+esc(t)+'</span></li>'}).join("")+'</ul></div>'}
+  h+='<div class="pager">'+(n>0?'<a class="btn" href="'+dayHref(n-1)+'">← Giorno '+(n-1)+'</a>':'<span></span>')+(n<17?'<a class="btn" href="'+dayHref(n+1)+'">Giorno '+(n+1)+' →</a>':'')+'</div>';
+  return h;
+}
+
+function viewTrasporti(){
+  return head("Treni, metro e bagagli","Trasporti interni","Con questo percorso il JR Pass non conviene: i biglietti singoli delle tratte lunghe costano circa 54.650–56.370 ¥ a persona, ma un pass di 7 giorni (50.000 ¥) coprirebbe solo una parte degli spostamenti.")+
+   '<div class="card"><div class="rows">'+TRANS.map(function(t){return '<div class="rrow"><div class="rl"><b>'+t[0]+'</b><small>'+t[1]+'</small></div><div class="ra amt">'+t[2]+'<small>a persona · '+t[4]+' in 2</small></div></div>'}).join("")+
+    '<div class="rrow total"><div class="rl">Totale tratte lunghe<small>circa 314–324 € a persona</small></div><div class="ra amt">54.650–56.370 ¥<small>a persona</small></div></div></div></div>'+
+   '<p style="margin-top:8px">'+sti()+' Tutti i prezzi sono stime, tranne il Tokyo–Shin-Osaka (da 12.980 ¥ con tariffa EX Hayatoku 21).</p>'+
+   '<h2>Shinkansen e JR Pass</h2><p>Il JR Pass ordinario di 7 giorni costa 50.000 ¥ sul sito ufficiale e 53.000 ¥ presso le agenzie estere dal 1° ottobre 2026 (<a href="https://global.jr-central.co.jp/en/news/_pdf/2026/0001.pdf">JR Group</a>). Non copre i Nozomi senza supplemento, né le linee private come Odakyu e Tobu.</p>'+
+   '<p>Un posto riservato sul Nozomi Tokyo–Kyoto costa 14.370 ¥ (<a href="https://japantrain.net/kr/guide/tokyo-kyoto-shinkansen-price">japantrain.net</a>). Con la tariffa EX Hayatoku 21, prenotata almeno 21 giorni prima, il Tokyo–Shin-Osaka scende a 12.980 ¥ (<a href="https://smart-ex.jp/en/product/hayatoku21/pdf/hayatoku21_fares.pdf">smartEX, tariffe</a>). Da ottobre 2026 smartEX permette di prenotare alcuni biglietti fino a un anno prima (<a href="https://smart-ex.jp/en/topics/detail/?id=750">smartEX, annuncio</a>).</p>'+
+   callout("Prenotare entro <b>07/09/2027</b> gli shinkansen (Tokyo → Kyoto, Kyoto → Hiroshima, Hiroshima → Osaka, Shin-Osaka → Tokyo). La tariffa Hayatoku 21 è confermata solo per Tokyo–Shin-Osaka: per le altre tratte è da verificare.","","!")+
+   '<div class="grid g2"><div class="card stripe" '+cvar("tokyo")+'><h3>In città</h3><p style="margin-top:8px">Si usa una carta IC (Suica, PASMO o ICOCA), anche nel wallet dello smartphone, ricaricabile e valida su metro, bus e treni locali. Per il budget conto circa 1.000 ¥ a persona al giorno.</p></div><div class="card stripe" '+cvar("kyoto")+'><h3>Bagagli</h3><p style="margin-top:8px">Sullo shinkansen le valigie molto grandi richiedono un posto con spazio bagagli prenotato. In alternativa si spedisce la valigia tra un hotel e l\'altro (servizio takkyubin) e si viaggia con uno zaino per 1–2 notti, utile soprattutto per Hakone.</p></div></div>';
+}
+
+var BUD=[
+ {id:"voli",n:"Voli",c:"var(--tokyo)",e:"2.896,86 €",y:"504.054 ¥",mid:2896.86,st:"eff",txt:"Turkish Airlines FlexFly, biglietto unico via Istanbul, andata 29/09 e ritorno 15/10. Prezzo trovato il 12/12/2026, scelto ma non ancora prenotato né pagato: è considerato effettivo perché è un prezzo reale, non una stima.",
+  rows:[["Voli, 2 persone","2.538,00 €","441.612 ¥"],["Tasse","178,96 €","31.139 ¥"],["Assicurazione di viaggio (annullamento, spese mediche, bagaglio, ritardo)","179,90 €","31.303 ¥"],["Totale","2.896,86 €","504.054 ¥",1]]},
+ {id:"alloggi",n:"Alloggi, 15 notti",c:"var(--kyoto)",e:"980–1.510 €",y:"170.520–262.740 ¥",mid:1245,st:"sti",txt:"Nessun alloggio è ancora scelto: i nomi sono ipotesi di zona e i costi sono fasce a notte per camera doppia.",
+  rows:[["Tokyo 30/09–04/10 · 4 notti · 65–100 € a notte","260–400 €","45.240–69.600 ¥"],["Kyoto 04/10–09/10 · 5 notti · 70–110 €","350–550 €","60.900–95.700 ¥"],["Hiroshima 09/10–11/10 · 2 notti · 60–90 €","120–180 €","20.880–31.320 ¥"],["Osaka 11/10–13/10 · 2 notti · 60–90 €","120–180 €","20.880–31.320 ¥"],["Tokyo 13/10–15/10 · 2 notti · 65–100 €","130–200 €","22.620–34.800 ¥"],["Totale","980–1.510 €","170.520–262.740 ¥",1]]},
+ {id:"trasporti",n:"Trasporti locali",c:"var(--hakone)",e:"801–820 €",y:"139.300–142.740 ¥",mid:810,st:"sti",txt:"Treni tra le città e gite, più metro e bus in città (carta IC, circa 1.000 ¥ a persona al giorno per 15 giorni). Il JR Pass non conviene. Include le tratte verso Hiroshima e Miyajima (stime).",
+  rows:TRANS.map(function(t){return [t[0]+" · "+t[1],t[4],t[3]]}).concat([["Totale","801–820 €","139.300–142.740 ¥",1]])},
+ {id:"pasti",n:"Pasti",c:"var(--osaka)",e:"879–1.166 €",y:"153.000–202.800 ¥",mid:1022,st:"sti",txt:"Stima per 15 giorni a 2 persone, circa 5.100–6.760 ¥ a persona al giorno. Presupposti: 6 pranzi al sacco e 9 al ristorante a persona (i giorni di gita e di treno conviene il sacco), 1 cena al ristorante al giorno.",
+  rows:[["Colazioni (konbini, panetteria) · 30 pasti · 600–800 ¥ a persona","103–138 €","18.000–24.000 ¥"],["Pranzi al sacco (bento, onigiri) · 12 · 700–900 ¥","48–62 €","8.400–10.800 ¥"],["Pranzi al ristorante · 18 · 1.200–1.500 ¥","124–155 €","21.600–27.000 ¥"],["Cene al ristorante · 30 · 3.000–4.000 ¥","517–690 €","90.000–120.000 ¥"],["Snack e bevande · 30 · 500–700 ¥","86–121 €","15.000–21.000 ¥"],["Totale","879–1.166 €","153.000–202.800 ¥",1]]},
+ {id:"ingressi",n:"Ingressi e attività",c:"var(--indigo)",e:"200–350 €",y:"34.800–60.900 ¥",mid:275,st:"sti",txt:"Templi, castelli, musei e onsen. Cifra da affinare quando si decidono le visite (vedi Punti aperti).",rows:[]},
+ {id:"sim",n:"SIM dati",c:"var(--accent)",e:"54 €",y:"9.396 ¥",mid:54,st:"sti",txt:"2 SIM fisiche travSIM Solo Giappone (una per telefono, i telefoni Android non supportano eSIM): 25 GB e 30 giorni a SIM, 27 € l'una. Bastano per un viaggio di circa 17 giorni. Non sono ancora acquistate, per questo resta una stima.",link:["https://www.amazon.it/dp/B0FB3VFKY2","Scheda su Amazon"],rows:[["travSIM Solo Giappone, 25 GB 30 giorni · 2 × 27 €","54 €","9.396 ¥"]]},
+ {id:"tasse",n:"Tasse di soggiorno",c:"var(--volo)",e:"30–50 €",y:"5.220–8.700 ¥",mid:40,st:"sti",txt:"Si pagano in hotel a persona e a notte, soprattutto a Kyoto (400 ¥ a persona a notte per le camere economiche).",rows:[]}
+];
+function viewBudget(){
+  var tot=BUD.reduce(function(s,b){return s+b.mid},0);
+  var stack=BUD.map(function(b){return '<i style="--c:'+b.c+';width:'+(b.mid/tot*100).toFixed(2)+'%" title="'+b.n+'"></i>'}).join("");
+  var leg=BUD.map(function(b){return '<span style="--c:'+b.c+'">'+b.n+' '+Math.round(b.mid/tot*100)+'%</span>'}).join("");
+  var share=Math.round(2896.86/tot*100);
+  return head("Importi per 2 persone · cambio 174 ¥ per 1 €","Budget","Tutti gli importi sono in euro e in yen, con il cambio di 174 ¥ per 1 € (inizio dicembre 2026, <a href=\"https://www.soldionline.it/?p=186494\">Soldionline</a>). "+"Il tag effettivo indica un prezzo reale già individuato, il tag stimato una stima da confermare.")+
+   '<div class="kpis">'+
+    '<div class="kpi" style="--c:var(--ink)"><div class="l">Totale previsto</div><div class="v">5.840–6.850 €</div><div class="y">1.016.160–1.191.900 ¥</div></div>'+
+    '<div class="kpi" style="--c:var(--good)"><div class="l">Di cui '+eff()+'</div><div class="v">2.896,86 €</div><div class="y">504.054 ¥ · voli e assicurazione</div></div>'+
+    '<div class="kpi" style="--c:var(--osaka)"><div class="l">Di cui '+sti()+'</div><div class="v">2.943–3.953 €</div><div class="y">512.082–687.822 ¥</div></div>'+
+    '<div class="kpi" style="--c:var(--tokyo)"><div class="l">Speso finora</div><div class="v">0 €</div><div class="y">0 ¥ · il volo non è ancora prenotato</div></div></div>'+
+   '<h2>Dove vanno i soldi</h2><div class="card"><div class="stack" role="img" aria-label="Ripartizione del budget per voce, sui valori medi">'+stack+'</div><div class="legend">'+leg+'</div><p style="margin:10px 0 0;font-size:.88rem;color:var(--muted)">Quote calcolate sul valore medio di ogni forbice. Già individuato come prezzo reale: circa '+share+'% del totale.</p></div>'+
+   '<h2>Dettaglio dei costi</h2><p style="color:var(--muted)">Apri una voce per vedere il conto. Shopping e souvenir esclusi.</p>'+
+   BUD.map(function(b){
+    var rows=b.rows.length?'<div class="rows">'+b.rows.map(function(r){return '<div class="rrow'+(r[3]?" total":"")+'"><div class="rl">'+esc(r[0])+'</div><div class="ra amt">'+r[1]+'<small>'+r[2]+'</small></div></div>'}).join("")+'</div>':"";
+    return '<details style="border-left:6px solid '+b.c+'"><summary class="cost-sum"><div class="sum-main"><span class="cs-t">'+b.n+'</span><span class="sum-tags">'+(b.st==="eff"?eff():sti())+'</span></div><div class="cs-a amt">'+b.e+'<small>'+b.y+'</small></div></summary><div class="dbody"><p>'+esc(b.txt)+(b.link?' <a href="'+b.link[0]+'">'+b.link[1]+'</a>':"")+'</p>'+rows+'</div></details>'}).join("")+
+   '<p style="margin-top:14px;color:var(--muted)">La stima segue le opzioni considerate finora: volo Turkish via Istanbul, 5 alloggi economici, percorso Tokyo, Kyoto, Hiroshima, Osaka, Tokyo.</p>';
+}
+
+function viewDocumenti(){
+  var it=[["Passaporto","Deve essere valido per tutto il soggiorno. Alcune fonti indicano 6 mesi di validità residua: meglio controllare le scadenze di entrambi subito, perché i tempi di rinnovo in Italia possono essere lunghi.","▤"],
+   ["JESTA","È la nuova autorizzazione elettronica per chi entra senza visto. Il lancio è previsto nell'anno fiscale giapponese 2028, tra aprile 2028 e marzo 2029 (<a href=\"https://blog.wego.com/jesta-japan-electronic-travel-authorization/\">Wego</a>), quindi per ottobre 2027 non dovrebbe servire. Va ricontrollato in estate 2027.","◈"],
+   ["Visit Japan Web","Il modulo online per immigrazione e dogana: si compila prima di partire e genera un codice QR da mostrare all'arrivo. Guida: <a href=\"https://thejapanode.com/it/guides/japan-customs-declaration-guide\">Dogana in Giappone 2026: Visit Japan Web, QR e franchigie</a>.","▣"],
+   ["Assicurazione di viaggio","Con spese mediche e bagaglio.","✚"],["Carta di credito","Per entrambi, più un po' di contanti in yen: alcuni templi e locali accettano solo contanti.","¥"],
+   ["Adattatore per le prese","In Giappone sono di tipo A, a 100 V.","⌁"],["Connessione","Due SIM fisiche dati turistiche, una per telefono: i telefoni Android non supportano eSIM. Scelta: travSIM Solo Giappone, 25 GB per 30 giorni, 27 € a SIM (<a href=\"https://www.amazon.it/dp/B0FB3VFKY2\">Scheda su Amazon</a>). Meglio comprarle in estate 2027 (entro 25/08/2027) e controllare la data entro cui vanno attivate. All'arrivo a Haneda alle 19:20 gli sportelli potrebbero essere chiusi.","◉"],["Telefoni sbloccati","I due telefoni Android accettano SIM di qualsiasi operatore: nessun blocco da togliere. Per scrupolo, controllare che supportino le bande giapponesi.","☎"]];
+  return head("Prima di partire","Documenti e ingresso","Per due turisti italiani basta il passaporto: non serve il visto per soggiorni fino a 90 giorni ogni 180 (<a href=\"https://www.viaggiaresicuri.it/schede_paese/pdf/JPN.pdf\">Viaggiare Sicuri</a>).")+
+   '<div class="grid g2">'+it.map(function(x){return '<div class="card"><div style="display:flex;gap:12px;align-items:center;margin-bottom:6px"><span class="tag t-todo" style="font-size:1rem" aria-hidden="true">'+x[2]+'</span><h3>'+x[0]+'</h3></div><p style="margin:0">'+x[1]+'</p></div>'}).join("")+'</div>';
+}
+
+function viewScadenze(){
+  var items=DEADLINES.map(function(x){
+    var n=daysTo(x.d);var urgent=x.st!=="done"&&n>=0&&n<=60;
+    var tg=x.st==="done"?'<span class="tag t-done">'+x.stl+'</span>':x.st==="prog"?'<span class="tag t-sti">'+x.stl+'</span>':'<span class="tag t-todo">'+x.stl+'</span>';
+    return '<div class="dl-item '+(x.st==="done"?"done":urgent?"urgent":"")+'"><div class="dl-date"><span>'+MESI[+x.d.slice(5,7)-1]+' '+x.d.slice(0,4)+'</span><b>'+x.d.slice(8)+'</b></div><div class="dl-body"><div class="tt">'+esc(x.w)+'</div><div class="why">'+esc(x.why)+(x.link?' · <a href="'+x.link[0]+'">'+x.link[1]+'</a>':"")+'</div><div class="meta">'+tg+'<span class="num" data-when="'+x.d+'">'+(x.st==="done"?"":when(n))+'</span></div></div></div>'}).join("");
+  return head("Cosa fare e quando","Prenotazioni e scadenze","Le prime due cose da fare sono controllare i passaporti e bloccare i voli. Poi conviene prenotare gli alloggi con cancellazione gratuita, a partire da Kyoto.")+'<div class="card">'+items+'</div>';
+}
+
+/* ============ CAMBIO VALUTA ============ */
+var CAMBIO_DEF=174.05,rate=CAMBIO_DEF,lastEdit="eur";
+try{var sv=localStorage.getItem("giappone-cambio");if(sv&&+sv>50&&+sv<400)rate=+sv}catch(e){}
+function nf(v,d){return new Intl.NumberFormat("it-IT",{minimumFractionDigits:d,maximumFractionDigits:d}).format(v)}
+function fEur(v){return v<1?nf(v,3):nf(v,2)}
+function pn(s){s=String(s).trim().replace(/\s/g,"");if(s.indexOf(",")>-1)s=s.replace(/\./g,"").replace(",",".");var v=parseFloat(s);return isFinite(v)&&v>=0?v:NaN}
+var EUR_T=[["Moneta",1],["Moneta",2],["Banconota",5],["Banconota",10],["Banconota",20],["Banconota",50],["Banconota",100]];
+var YEN_T=[["Moneta",1],["Moneta",5],["Moneta",10],["Moneta",50],["Moneta",100],["Moneta",500],["Banconota",1000],["Banconota",5000],["Banconota",10000]];
+function viewCambio(){
+  return head("Consultazione rapida","Cambio valuta","Cambio preimpostato: 1 € = 174,05 ¥, quotazione EUR/JPY dell'11/12/2026 (<a href=\"https://it.tradingeconomics.com/eurjpy:cur\">Trading Economics</a>). Puoi cambiarlo qui sotto: tabelle e convertitore si ricalcolano e il valore resta salvato su questo dispositivo. Il budget usa invece 174 ¥ per 1 €. Per il tasso del giorno: <a href=\"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html\">tassi di riferimento della BCE</a>.")+
+   '<div class="card"><label class="fl" for="rate">Tasso di cambio: ¥ per 1 €</label><div class="inrow"><input id="rate" class="inp" type="text" inputmode="decimal" autocomplete="off" value="'+nf(rate,2)+'"><button type="button" class="btn" id="rateReset">Ripristina 174,05</button><a class="btn" style="background:var(--accent);color:var(--accent-ink);border-color:var(--accent)" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html" target="_blank" rel="noopener">Vedi tasso BCE di oggi ↗</a></div><div style="font-size:.88rem;color:var(--muted);margin-top:8px">Il pulsante apre la pagina della BCE con il tasso euro-yen del giorno: copia il valore qui sopra.</div><div id="rsum" class="rsum"></div><div id="rerr" class="rerr" role="alert"></div></div>'+
+   '<h2>Convertitore</h2><div class="card"><div class="conv"><div><label class="fl" for="c-eur">Euro (€)</label><input id="c-eur" class="inp big" type="text" inputmode="decimal" autocomplete="off" value="100"></div><div class="arrows" aria-hidden="true">⇄</div><div><label class="fl" for="c-yen">Yen (¥)</label><input id="c-yen" class="inp big" type="text" inputmode="decimal" autocomplete="off" value=""></div></div><p style="margin:10px 0 0;font-size:.88rem;color:var(--muted)">Scrivi in un campo e l\'altro si aggiorna. Per i decimali usa la virgola.</p></div>'+
+   '<div class="grid g2" style="margin-top:24px"><div><h2 style="margin-top:0">Euro → yen</h2><div class="card"><div class="rows" id="t-eur"></div></div></div><div><h2 style="margin-top:0">Yen → euro</h2><div class="card"><div class="rows" id="t-yen"></div></div></div></div>';
+}
+function paintCambio(){
+  var r=function(l,t,a){return '<div class="rrow"><div class="rl"><b>'+l+'</b><small>'+t+'</small></div><div class="ra amt"><b>'+a+'</b></div></div>'};
+  $("#t-eur").innerHTML=EUR_T.map(function(x){return r(nf(x[1],0)+" €",x[0]+" da "+x[1]+" euro",nf(Math.round(x[1]*rate),0)+" ¥")}).join("");
+  $("#t-yen").innerHTML=YEN_T.map(function(x){return r(nf(x[1],0)+" ¥",x[0]+" da "+nf(x[1],0)+" yen",fEur(x[1]/rate)+" €")}).join("");
+  $("#rsum").textContent="1 € = "+nf(rate,2)+" ¥  ·  100 ¥ = "+fEur(100/rate)+" €  ·  1.000 ¥ = "+fEur(1000/rate)+" €";
+}
+function syncConv(){
+  var e=$("#c-eur"),y=$("#c-yen");
+  if(lastEdit==="eur"){var v=pn(e.value);y.value=isNaN(v)?"":nf(Math.round(v*rate),0)}
+  else{var w=pn(y.value);e.value=isNaN(w)?"":nf(w/rate,2)}
+}
+function initCambio(){
+  var ri=$("#rate");
+  paintCambio();syncConv();
+  ri.addEventListener("input",function(){var v=pn(ri.value);var er=$("#rerr");
+    if(isNaN(v)||v<50||v>400){er.textContent="Scrivi un tasso tra 50 e 400 ¥ per 1 €.";return}
+    er.textContent="";rate=v;try{localStorage.setItem("giappone-cambio",String(v))}catch(e){}paintCambio();syncConv()});
+  ri.addEventListener("blur",function(){ri.value=nf(rate,2);$("#rerr").textContent=""});
+  $("#rateReset").addEventListener("click",function(){rate=CAMBIO_DEF;try{localStorage.removeItem("giappone-cambio")}catch(e){}ri.value=nf(rate,2);$("#rerr").textContent="";paintCambio();syncConv()});
+  $("#c-eur").addEventListener("input",function(){lastEdit="eur";syncConv()});
+  $("#c-yen").addEventListener("input",function(){lastEdit="yen";syncConv()});
+}
+var LINKCATS=["Ispirazione / video","Ingresso e dogana","Trasporti","Alloggi","Cibo","Cultura e consigli","Altro"];
+var LINKS=[
+ {c:"Cultura e consigli",t:"Monte Fuji: mai così tanto senza neve (Lo Scarpone, CAI)",d:"Articolo del 03/11/2024: il Monte Fuji non aveva ancora ricevuto la prima nevicata stagionale, un ritardo mai registrato in 130 anni di rilevazioni, per le temperature anomale di estate e autunno. Utile per sapere che a ottobre la cima può essere senza neve.",u:"https://www.loscarpone.cai.it/dettaglio/monte-fuji-mai-cos%C3%AC-tanto-senza-neve/",a:"12/12/2026",see:["esperienze","Esperienze"]},
+ {c:"Ingresso e dogana",t:"Dogana in Giappone 2026: Visit Japan Web, QR e franchigie",d:"Come compilare la dichiarazione doganale su Visit Japan Web con il codice QR unificato, franchigie su alcol, tabacco, profumo e contanti, articoli vietati, regole sui farmaci e uso degli e-Gate. Sito: JAPANODE.",u:"https://thejapanode.com/it/guides/japan-customs-declaration-guide",a:"12/12/2026",see:["documenti","Documenti e ingresso"]},
+ {c:"Cultura e consigli",t:"Video TikTok di @agny.travel sul viaggio in Giappone",d:"Video salvato dall’utente. Esperienza personale di una viaggiatrice in autunno (fine ottobre-inizio novembre): meno folla, T-shirt di giorno, poco foliage, pochissima pioggia. Il sito non è leggibile in automatico, quindi le note vengono dalla trascrizione incollata dall’utente. Sono riportate in Consigli utili, accanto alle altre fonti.",u:"https://vm.tiktok.com/ZGd4gmRH6/",a:"13/12/2026",see:["consigli","Consigli utili"]},
+ {c:"Ispirazione / video",t:"Reel Instagram: Tokyo in 4 giorni, il giro giusto dei quartieri",d:"Reel salvato dall’utente: itinerario di 4 giorni a Tokyo con base a Shinjuku Sud (meno caos, ottimi collegamenti). La trascrizione divisa per giorno è nell’Itinerario, la zona è tra i candidati negli Alloggi.",u:"https://www.instagram.com/reel/Df9g8aRqiAa/",a:"15/12/2026",see:["itinerario","Itinerario"]}
+,
+ {c:"Ispirazione / video",t:"Reel Instagram: gli yokochō, i vicoli notturni del vero Giappone",d:"Reel salvato dall’utente: i vicoli stretti illuminati dalle lanterne (Harmonica Yokochō a Kichijōji, Nonbei a Shibuya, Yurakucho sotto la ferrovia, Ebisu, Oimachi, Omoide Yokochō) e le differenze con Golden Gai. Le dritte sono in Consigli utili, i luoghi in Attrazioni.",u:"https://www.instagram.com/reel/DZugsGQgbpW/",a:"15/12/2026",see:["consigli","Consigli utili"]}
+,
+ {c:"Ispirazione / video",t:"Reel Instagram: Kinosaki Onsen, villaggio termale vicino a Kyoto",d:"Reel salvato dall’utente: un piccolo villaggio di onsen a poche ore da Kyoto, con ryokan, yukata, onsen hopping e cena kaiseki. Meta facoltativa, non nell’itinerario: scheda in Attrazioni.",u:"https://www.instagram.com/reel/DXJn7F0At0k/",a:"15/12/2026",see:["attrazioni","Attrazioni"]}
+,
+ {c:"Ispirazione / video",t:"Reel Instagram: Kyoto in 3 giorni, il giro giusto delle 3 zone",d:"Reel salvato dall’utente: itinerario di 3 giorni a Kyoto, con base vicino a Kawaramachi. Il confronto col nostro piano è nell’Itinerario, la zona tra gli Alloggi, le attrazioni mancanti in Attrazioni, l’etichetta a Gion in Consigli utili.",u:"https://www.instagram.com/reel/DgPkFw5q7s-/",a:"15/12/2026",see:["itinerario","Itinerario"]}
+];
+function viewLink(){
+  var n=LINKS.length;
+  return head("Pagine da conservare","Link utili",n+(n===1?" link salvato":" link salvati")+", raggruppati per argomento. Hai una pagina interessante? Mandamela e la aggiungo qui, e anche nella sezione del piano che riguarda.")+
+   LINKCATS.map(function(c){var l=LINKS.filter(function(x){return x.c===c});
+    return '<details '+(l.length?"open":"")+'><summary><div class="sum-main"><span class="sum-title">'+c+'</span></div><span class="prog">'+(l.length?l.length+(l.length===1?" link":" link"):"ancora nessuno")+'</span></summary><div class="dbody">'+
+     (l.length?l.map(function(x){return '<div class="rrow" style="display:block"><b><a href="'+x.u+'" target="_blank" rel="noopener">'+x.t+' &#8599;</a></b><div style="color:var(--muted);margin-top:4px">'+x.d+'</div><div style="font-size:.85rem;color:var(--muted);margin-top:6px">Aggiunto il '+x.a+(x.see?' &#183; vedi anche <a href="#'+x.see[0]+'">'+x.see[1]+'</a>':"")+'</div></div>'}).join(""):'<p style="margin:0;color:var(--muted)">Ancora nessun link in questa categoria.</p>')+'</div></details>'}).join("");
+}
+/* ============ ESPERIENZE ============ */
+var EXPST=[["val","Da valutare","t-todo"],["inc","Inclusa nell'itinerario","t-eff"],["scar","Scartata","t-alt"]];
+/* campi: p piattaforma, k tipologia, t titolo, u link, d descrizione, st val|inc|scar, eur e yen se noto (a persona o totale: dirlo in cost), cost, note */
+var EXP=[
+ {p:"GetYourGuide",k:"Escursione guidata in giornata",img:"https://cdn.getyourguide.com/img/tour/1d0a215a5b58a450ede839899f705bd166b31fe0dae24254e1e5265a52bc35de.jpg/148.jpg",t:"Tokyo: Monte Fuji, Parco Oishi, Lago Kawaguchi e Oshino Hakkai (Japan Visionary Tour)",u:"https://www.getyourguide.com/it-it/tokyo-l193/tokyo-monte-fuji-pagoda-chureito-lago-kawaguchi-e-oshino-hakkai-t792363/",d:"Gita di circa 10 ore da Tokyo in pullman con guida: Lago Kawaguchi e Parco Oishi, villaggio di Saiko Iyashi-no-Sato Nenba, le sorgenti di Oshino Hakkai e la pagoda Chureito con il santuario Arakura Fuji Sengen. Pranzo, snack e bevande inclusi, salvo l'opzione senza pranzo.",st:"val",cost:1,eur:"da 45 € a persona",yen:"da 7.830 ¥ a persona, circa 15.660 ¥ in 2",see:["link-utili","Link utili"],note:"Guida solo in inglese. Si parte dalla stazione di Tokyo o di Shinjuku, secondo l'opzione scelta. Cancellazione gratuita fino a 24 ore prima. Dati letti sulla pagina il 12/12/2026: prezzo, orari e itinerario possono cambiare."},
+ {p:"GetYourGuide",k:"Spettacolo e laboratorio culturale",img:"https://cdn.getyourguide.com/img/tour/0289a7f9f21c505e02b8eecf4167f689cc3aa4d4a049946a82eb71a2aa776912.jpg/148.jpg",t:"Kyoto: spettacolo di danza in stile geisha (Nihon Buyo), laboratorio e foto",u:"https://www.getyourguide.com/it-it/kyoto-l96826/kyoto-spettacolo-di-danza-delle-geishe-nihon-buyo-laboratorio-e-foto-t1526883/",d:"Spettacolo dal vivo di Nihon Buyo con tre danze, in una sala da tè di vetro e un giardino zen dentro il mercato Nishiki. Include breve laboratorio sul significato dei movimenti, un gioco da festa delle geishe con la ballerina, foto di gruppo e una bevanda. Facoltativo: pranzo o cena anticipata con wagyu.",st:"val",cost:1,eur:"da 14 € a persona, circa 28 € in 2",yen:"da 2.436 ¥ a persona, circa 4.872 ¥ in 2",note:"Dura da 1 a 2,5 ore, lo spettacolo è di circa 15 minuti. Spiegazioni in inglese e giapponese. Sede: ZEN, terzo piano di First Court Kyoto Nishiki, con ingresso da Takakura-dori. È una danza in stile geisha, non un incontro con geishe vere. Cancellazione gratuita fino a 24 ore prima. Dati letti sulla pagina il 12/12/2026: i prezzi e gli orari possono cambiare."},
+ {p:"GetYourGuide",k:"Spettacolo dal vivo",img:"https://cdn.getyourguide.com/img/tour/8a8daabc10dc1a078ae04566c9de4c6bde16f82228aa0b4a3b79f10866467a72.jpg/148.jpg",t:"Spettacolo dal vivo DRUM TAO: i tamburi taiko da vicino a Kyoto",u:"https://www.getyourguide.com/it-it/kyoto-l96826/teatro-drum-tao-di-kyoto-t1200254/",d:"Spettacolo di tamburi taiko di 50 minuti in un teatro di 300 posti, con coreografie, luci ed effetti visivi. Non ha parti parlate, quindi si capisce senza conoscere la lingua. Il biglietto dà un posto riservato e l'accesso alla terrazza sul tetto, al bar e al lounge. Si sceglie tra gli spettacoli HIBIKI e YUME.",st:"val",cost:1,eur:"50 € a persona, circa 100 € in 2",yen:"8.700 ¥ a persona, circa 17.400 ¥ in 2",note:"Teatro DRUM TAO al 9° piano del palazzo Avanti, a un minuto dall'uscita Hachijo della stazione di Kyoto. HIBIKI ore 19:00 (giovedì anche alle 17:00), YUME ore 20:30. Cancellazione gratuita fino a 24 ore prima. Dati letti sulla pagina il 12/12/2026: i prezzi e gli orari possono cambiare."}
+];
+var expFilter="tutte";
+function viewEsperienze(){
+  var cnt=function(k){return EXP.filter(function(x){return x.st===k}).length};
+  var chips='<div class="chips" role="group" aria-label="Filtra per stato"><button class="chip" type="button" data-ef="tutte" aria-pressed="'+(expFilter==="tutte")+'">Tutte ('+EXP.length+')</button>'+EXPST.map(function(t){return '<button class="chip" type="button" data-ef="'+t[0]+'" aria-pressed="'+(expFilter===t[0])+'">'+t[1]+' ('+cnt(t[0])+')</button>'}).join("")+'</div>';
+  var list=EXP.filter(function(x){return expFilter==="tutte"||x.st===expFilter});
+  var body=EXP.length?(list.length?list.map(function(x){
+    var st=EXPST.filter(function(t){return t[0]===x.st})[0];
+    return '<div class="card expcard" style="margin-bottom:12px">'+(x.img?'<img src="'+x.img+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" style="display:block;max-width:100%;max-height:200px;border-radius:10px;margin:0 0 10px">':"")+'<div class="sum-tags" style="margin-bottom:8px"><span class="tag '+st[2]+'">'+st[1]+'</span><span class="tag t-alt">'+esc(x.k)+'</span><span style="color:var(--muted);font-size:.88rem">su '+esc(x.p)+'</span></div><h3><a href="'+x.u+'" target="_blank" rel="noopener">'+esc(x.t)+' &#8599;</a></h3><p style="margin:8px 0 0">'+esc(x.d)+'</p>'+
+     (x.cost?'<div class="rows" style="margin-top:8px"><div class="rrow"><div class="rl">Costo'+(x.st==="inc"?" (nel budget)":" (non nel budget)")+'</div><div class="ra amt">'+esc(x.eur)+'<small>'+esc(x.yen)+'</small></div></div></div>':"")+(x.note?'<p style="margin:8px 0 0;color:var(--muted);font-size:.92rem">'+esc(x.note)+'</p>':"")+(x.see?'<p style="margin:8px 0 0;font-size:.9rem">Vedi anche: <a href="#'+x.see[0]+'">'+x.see[1]+'</a> (articolo sulla neve sul Monte Fuji)</p>':"")+'</div>'}).join(""):'<div class="card"><p style="margin:0;color:var(--muted)">Nessuna esperienza con questo stato.</p></div>')
+   :'<div class="card"><h3>Ancora nessuna esperienza</h3><p style="margin:8px 0 0;color:var(--muted)">Mandami il link di un\'escursione, un tour, una degustazione o una mini crociera che ti interessa: la aggiungo qui con piattaforma, tipologia, titolo, descrizione e stato.</p></div>';
+  return head("Escursioni, tour, degustazioni, mini crociere","Esperienze","Qui conservi le esperienze trovate online. Lo stato dice se sono nell\'itinerario o no.")+
+   '<div class="card" style="margin-bottom:14px"><div class="eyebrow" style="margin-bottom:8px">Gli stati</div><div class="rows">'+
+   '<div class="rrow"><div class="rl"><span class="tag t-todo">Da valutare</span></div><div class="rl" style="flex:3 1 260px">Trovata ma non ancora decisa. Non cambia né itinerario né budget.</div></div>'+
+   '<div class="rrow"><div class="rl"><span class="tag t-eff">Inclusa nell\'itinerario</span></div><div class="rl" style="flex:3 1 260px">Decisa. Itinerario e budget vengono adattati, dopo aver sciolto insieme i punti critici.</div></div>'+
+   '<div class="rrow"><div class="rl"><span class="tag t-alt">Scartata</span></div><div class="rl" style="flex:3 1 260px">Messa da parte, resta qui per ricordo.</div></div></div></div>'+chips+body;
+}
+/* ============ PARTECIPANTI ============ */
+var PEOPLE=[
+ {n:"S",age:42,all:"Nessuna allergia o intolleranza.",
+  like:["Templi","Natura","Cibo","Musei","Storia e luoghi storico-culturali","Vita notturna: spettacoli di danza, musica, teatro, cena fuori, passeggiate notturne","Viste mozzafiato, per esempio il Fuji"],
+  meh:["Anime","Studio Ghibli","Luoghi belli ma superaffollati"],
+  no:["Eventi sportivi","Shopping consumistico (vanno bene le strade belle per guardare le vetrine)","Eventi e fiere sugli anime"],
+  notes:["Il trekking va bene: quest\'estate 9 km in 4 ore con 300 m di dislivello e 8 km in 4 ore con 400 m di dislivello.","Le lunghe visite lente in piedi, come nei musei, causano mal di schiena per giorni: prevedere pause e sedute.","In vacanza sveglia preferita tra le 8:30 e le 9:30. Per cose speciali l\'alba va bene.","Ritmo di viaggio: come D."],
+  react:[["Fushimi Inari all\'alba","sì"],["Fuji da Kawaguchi e Chureito all\'alba","moltissimo"],["Izakaya a Pontocho e Gion la sera","sì"],["Musei storici","sì, con il timore di restare delusi"],["Kabuki","tiepido"],["Ginza la sera","forse"],["Nakasendo, Magome-Tsumago","interesse, ma dubbi su fatica e abbigliamento da trekking in valigia"],["Tempio a Koyasan","no"],["Cerimonia del tè","no"]]},
+ {n:"D",age:35,all:"Allergia a molluschi e crostacei. Intolleranze lievi a funghi (leggera nausea dopo una porzione abbondante di champignon trifolati) e al miele.",
+  like:["Templi","Natura","Cibo","Musei","Storia e luoghi storico-culturali","Vita notturna: spettacoli di danza, musica, teatro, cena fuori, passeggiate notturne","Viste mozzafiato, per esempio il Fuji"],
+  meh:["Spettacolo di geishe (va bene se breve)","Studio Ghibli","Anime"],
+  no:["Cat café","Maid café","Karaoke","Universal Studios","Disneyland","Acquari"],
+  notes:["Ritmo di viaggio: come S."],react:[],card:1}
+];
+function viewPartecipanti(){
+  var ul=function(a){return '<ul style="margin:0;padding-left:1.1rem">'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'};
+  var dr=function(l,v){return '<div class="drow"><dt>'+l+'</dt><dd>'+v+'</dd></div>'};
+  return head("Per pianificare i piccoli dettagli","Partecipanti","Età, allergie e gusti di chi viaggia: servono a scegliere ritmi, pasti e visite.")+
+   PEOPLE.map(function(p){
+    var h='<details open><summary><div class="sum-main"><span class="sum-title">'+p.n+'</span><span class="sum-tags"><span class="tag t-todo">'+p.age+' anni</span>'+(p.card?'<span class="tag t-book">Allergia: molluschi e crostacei</span>':"")+'</span></div></summary><div class="dbody"><dl>'+
+     dr("Sigla",p.n)+dr("Età",p.age)+dr("Allergie e intolleranze",esc(p.all))+dr("Cosa piace",ul(p.like))+dr("Cosa piace meno",ul(p.meh))+dr("Non piace per niente",ul(p.no))+dr("Note",ul(p.notes))+
+     (p.react.length?dr("Su proposte già valutate",ul(p.react.map(function(r){return r[0]+": "+r[1]}))):"")+'</dl>';
+    if(p.card)h+=ALLERGY;
+    return h+'</div></details>'}).join("");
+}
+var ALLERGY='<h3 style="margin:18px 0 8px">Tessera allergie da mostrare al ristorante</h3><div class="allergy"><p class="ja" lang="ja"><b>アレルギーのご案内</b><br>私は次の食材を食べることができません（アレルギーです）。<br>・甲殻類：えび、かに<br>・貝類・軟体動物：貝（あさり、ほたて、かきなど）、いか、たこ<br>これらが入った料理は出さないでください。だし、スープ、ソース、調味料（えびだし、えびの粉末、オイスターソースなど）にも入っていないか、ご確認をお願いします。<br>揚げ油が、えびや貝類を揚げた油と共用でないかもご確認ください。<br>また、きのこ類（しいたけ、しめじ、マッシュルームなど）とはちみつは体質に合わないため、できれば避けたいです。<br>お手数をおかけしますが、よろしくお願いいたします。</p><hr class="sep"><p class="tr"><b>Avviso allergie.</b> Ho un\'allergia ai seguenti alimenti e non posso mangiarli: crostacei (gamberi, granchi) e molluschi (vongole, capesante, ostriche e altre conchiglie, calamari, polpo). Per favore non servite piatti che li contengono. Controllate anche che non siano presenti in brodi (dashi), zuppe, salse e condimenti, per esempio dashi di gamberi, polvere di gambero, salsa di ostriche. Controllate anche che l\'olio di frittura non sia condiviso con quello usato per friggere gamberi o molluschi. Inoltre funghi (shiitake, shimeji, champignon) e miele non vanno bene al mio organismo: preferirei evitarli se possibile. Grazie e scusate il disturbo.</p></div><p style="font-size:.85rem;color:var(--muted);margin:8px 0 0">Il testo giapponese è stato scritto da Claude: se possibile, farlo ricontrollare da una persona madrelingua prima di affidarsi a esso.</p>';
+/* ============ NAV E ROUTER ============ */
+var navEl=$("#nav"),mainEl=$("#main"),sideEl=$("#side"),scrim=$("#scrim"),menuBtn=$("#menuBtn");
+function buildNav(active,day){
+  var h=SECTIONS.map(function(s){
+    var cur=(active===s.id);
+    var a='<a href="#'+s.id+'"'+(cur?' aria-current="page"':"")+'><span class="ic" aria-hidden="true">'+s.ic+'</span>'+s.t+(s.id==="punti-aperti"?'<span class="badge" aria-label="'+openCount+' aperti">'+openCount+'</span>':"")+'</a>';
+    if(s.id==="itinerario"&&(active==="itinerario"||active==="giorno"))a+='<div class="days">'+DAYS.map(function(d){return '<a href="'+dayHref(d.n)+'" '+cvar(d.city)+(active==="giorno"&&day===d.n?' aria-current="page"':"")+' aria-label="Giorno '+d.n+'">'+d.n+'</a>'}).join("")+'</div>';
+    return a}).join("");
+  navEl.innerHTML=h;
+}
+function routeOf(){
+  var h=(location.hash||"").replace(/^#/,"");
+  if(!h)return {v:"panoramica"};
+  if(h==="info")h="consigli";
+  var m=h.match(/^g(\d{1,2})$/);if(m&&+m[1]<=17)return {v:"giorno",day:+m[1]};
+  m=h.match(/^a-([a-z]+)$/);if(m&&AT[m[1]])return {v:"attrazioni",open:m[1]};
+  for(var i=0;i<SECTIONS.length;i++)if(SECTIONS[i].id===h)return {v:h};
+  return {v:"panoramica"};
+}
+/* ============ INFO UTILI ============ */
+var OTT=[
+ {t:"Perché andare in autunno",s:"esperienza personale",b:["Dal video: per una prima volta in Giappone l’autunno è sembrato il periodo migliore, con prezzi abbastanza onesti, meno folla e meno caldo e umidità, e l’autrice ci tornerebbe nello stesso periodo. Camminando in città non si suda né si ha freddo.","È l’opinione di una sola persona, utile come conferma della scelta fatta e non come dato."],f:[["Video TikTok di @agny.travel (esperienza personale, fine ottobre-inizio novembre)","https://vm.tiktok.com/ZGd4gmRH6/"]]},
+ {t:"Clima e temperature",s:"Tokyo, medie di ottobre",b:["Massima media circa 22 °C, minima circa 15 °C. A inizio mese le massime arrivano a metà anni Venti, nell’ultima settimana scendono a 19-20 °C; di notte a fine mese si può scendere a 12-13 °C.","Ottobre è il mese con più pioggia dell’anno a Tokyo (circa 235 mm) e l’umidità resta intorno al 71%, ma si sente meno afa che in estate.","Il viaggio va dal 29/09 al 16/10, quindi le prime giornate saranno le più calde e le ultime le più fresche. Per Kyoto, Osaka e Hakone non ho trovato cifre affidabili: Hakone, più in quota, sarà più fresca.","Dal video: a fine ottobre in città girava a maniche corte con un giacchetto per la sera, e ha messo le T-shirt in valigia invece del cappotto. Coerente con le medie sopra, ma è l’esperienza di un solo anno."],f:[["Metropolis Japan, Tokyo a ottobre","https://metropolisjapan.com/tokyo-weather-in-october/"],["Video TikTok di @agny.travel (esperienza personale, fine ottobre-inizio novembre)","https://vm.tiktok.com/ZGd4gmRH6/"]]},
+ {t:"Tifoni e pioggia",s:"rischio basso ma non nullo",b:["La stagione dei tifoni è in gran parte finita a fine settembre, e a ottobre sono possibili ma meno frequenti. Il 29/09 e i primi giorni sono i più esposti.","Un tifone può cancellare treni e voli per un giorno: conviene tenere un giorno cuscino e controllare il meteo prima dei trasferimenti lunghi. L’assicurazione XCover copre i ritardi solo oltre 12 ore: vedi Voli.","Dal video: tra fine ottobre e inizio novembre ha trovato pochissime giornate di pioggia, meno di due. Va contro il dato statistico di ottobre come mese più piovoso, quindi è fortuna di un singolo viaggio."],f:[["Japan National Tourism Organization, ottobre","https://www.japan.travel/en/guide/october"],["Metropolis Japan, Tokyo a ottobre","https://metropolisjapan.com/tokyo-weather-in-october/"],["Video TikTok di @agny.travel (esperienza personale, fine ottobre-inizio novembre)","https://vm.tiktok.com/ZGd4gmRH6/"]]},
+ {t:"Cosa mettere in valigia",s:"vestirsi a strati",b:["Inizio mese: maniche corte con un cardigan leggero. Metà mese: maniche lunghe e giacca leggera. Fine mese: maglione o giacca leggera più uno strato impermeabile.","Un k-way o un ombrello pieghevole sono utili. Per Hakone e per la zona del Fuji portare uno strato in più, perché in quota fa più fresco."],f:[["Metropolis Japan, Tokyo a ottobre","https://metropolisjapan.com/tokyo-weather-in-october/"]]},
+ {t:"Foliage autunnale (momiji)",s:"non è ancora il momento",b:["A ottobre le foglie rosse si vedono soprattutto al nord e in quota (Tohoku, Hokkaido, Alpi giapponesi). Tokyo e Kyoto raggiungono il picco a novembre, quindi nel nostro viaggio i colori saranno solo agli inizi.","Il Fuji potrebbe essere senza neve in cima: vedi anche l’articolo de Lo Scarpone nei Link utili.","Dal video: viaggiando tra fine ottobre e inizio novembre ha visto poco foliage, solo al Monte Fuji ai primi di novembre e qualche foglia nei templi lungo il Sentiero del Filosofo a Kyoto. Dice che le previsioni delle date del foliage sono appena uscite e che la stagione si è allungata fino a dicembre. Noi partiamo prima (si rientra il 16/10), quindi ne vedremo ancora meno: conviene non contarci e ricontrollare le previsioni in autunno 2027."],f:[["Japan National Tourism Organization, ottobre","https://www.japan.travel/en/guide/october"],["Tokyo Cheapo, guida all’autunno a Tokyo","https://tokyocheapo.com/lifestyle/tokyo-autumn-guide/"],["Video TikTok di @agny.travel (esperienza personale, fine ottobre-inizio novembre)","https://vm.tiktok.com/ZGd4gmRH6/"]]},
+ {t:"Eventi e feste",s:"le date 2027 vanno verificate",b:["Il Festival d’autunno di Takayama è di solito il 9 e 10 ottobre (non è nel nostro itinerario).","Il lunedì del Giorno dello Sport cade in ottobre, nel 2027 dovrebbe essere l’11/10 (weekend lungo 9-11): più giapponesi in viaggio, treni e luoghi turistici più affollati. Da riconfermare.","Ci sono anche eventi di Halloween nelle grandi città e molte feste del raccolto locali. Le date degli eventi cambiano ogni anno: ricontrollarle in estate 2027."],f:[["Japan National Tourism Organization, ottobre","https://www.japan.travel/en/guide/october"]]},
+ {t:"Folla",s:"stagione buona, quindi frequentata",b:["Ottobre è uno dei mesi con il tempo migliore, e musei e gallerie sono di solito piuttosto pieni. Meglio prenotare in anticipo quello che si può e andare presto ai luoghi più famosi.","Dal video: le attrazioni principali di Kyoto erano affollatissime, tanto da non riuscire a camminare (secondo l’autrice lo sono anche a gennaio con la neve), mentre il resto si è visto con tranquillità. Come prima volta in Giappone preferisce l’autunno alla fioritura dei ciliegi, per la folla minore."],f:[["Japan National Tourism Organization, ottobre","https://www.japan.travel/en/guide/october"],["Video TikTok di @agny.travel (esperienza personale, fine ottobre-inizio novembre)","https://vm.tiktok.com/ZGd4gmRH6/"]]},
+ {t:"Luce del giorno",s:"si fa buio presto",b:["Il tramonto a Tokyo passa dalle 17:25 circa di inizio ottobre alle 16:50 circa a fine mese. Tenerne conto nell’itinerario per viste e panorami, in particolare Fuji, Skytree e le visite all’aperto.","Il video dice che a fine ottobre il sole tramontava verso le 18, quindi le giornate erano ancora lunghe. Non coincide con la fonte numerica (16:50 circa a fine mese a Tokyo): o ricorda male, o parla di un altro periodo o luogo. Per pianificare mi fido dell’orario della fonte e conto di avere buio verso le 17 o poco prima."],f:[["Metropolis Japan, Tokyo a ottobre","https://metropolisjapan.com/tokyo-weather-in-october/"],["Video TikTok di @agny.travel (esperienza personale, fine ottobre-inizio novembre)","https://vm.tiktok.com/ZGd4gmRH6/"]]}
+];
+var SIC=[
+ {t:"Roppongi",s:"vita notturna",b:["Dalla guida cartacea: oggi i tassi di criminalità a Roppongi sono diminuiti, ma è bene restare vigili ed essere prudenti, soprattutto la sera.","Le tentazioni nei locali non mancano. Le leggi giapponesi in materia di droga sono rigidissime: la guida lo ripete, non rischiare."],f:[["Guida cartacea di Tokyo, riquadro «Il consiglio» nella pagina di Roppongi e dintorni",""]]}
+];
+var INFO=[{t:"Clima e stagione a ottobre",s:"Tokyo e dintorni",items:OTT},{t:"Sicurezza",s:"consigli dalla guida",items:SIC}];
+function viewInfo(){
+  return head("Note per argomento","Info utili","Note di vario genere raccolte per argomento. Per ora ci sono il clima e la stagione a ottobre e la sicurezza, da fonti web e dal video TikTok salvato nei Link utili (trascrizione incollata dall’utente, esperienza personale di una sola persona).")+
+   INFO.map(function(g){
+    return '<details open><summary><div class="sum-main"><span class="sum-title">'+g.t+'</span><span class="sum-tags"><span class="tag t-todo">'+g.s+'</span></span></div><span class="prog">'+g.items.length+' note</span></summary><div class="dbody">'+
+     (g.items===OTT?callout("Le cifre sono medie di fonti turistiche, non previsioni per il 2027. Le date di eventi e feste vanno ricontrollate in estate 2027.","","i"):"")+
+     g.items.map(function(x){
+      return '<details><summary><div class="sum-main"><span class="sum-title">'+x.t+'</span><span class="sum-tags"><span class="tag t-todo">'+x.s+'</span></span></div></summary><div class="dbody"><ul style="margin:0 0 10px;padding-left:1.1rem">'+x.b.map(function(b){return '<li style="margin-bottom:6px">'+b+'</li>'}).join("")+'</ul><div style="font-size:.85rem;color:var(--muted)">Fonti: '+x.f.map(function(f){return f[1]?'<a href="'+f[1]+'" target="_blank" rel="noopener">'+f[0]+' &#8599;</a>':f[0]}).join(" &#183; ")+'</div></div></details>'}).join("")+'</div></details>'}).join("")+
+   '<p style="color:var(--muted);margin-top:14px">Vedi anche <a href="#link-utili">Link utili</a>.</p>';
+}
+/* ============ CONSIGLI UTILI ============ */
+var CONS=[
+ {t:"Voli",s:"scali economici",items:[
+  {t:"Scegliere un volo con scalo",tag:"circa 500 € a persona",b:["Dal video: hanno scelto Air China con scalo a Shanghai e hanno pagato solo 500 € a testa, circa 300 € in meno rispetto a molte altre compagnie."],n:"Nota informativa: noi abbiamo già individuato il volo Turkish Airlines via Istanbul (1.448 € a persona, tutto compreso, vedi Voli). Il prezzo del video è di un altro anno e periodo: se vogliamo confrontare, controllare le tariffe per le nostre date prima di prenotare (entro 28/02/2027), anche gli scali in Cina per orari, bagaglio e requisiti di transito."}]},
+ {t:"Alloggi",s:"zone economiche",items:[
+  {t:"Dormire a Ueno e Asakusa invece che a Shibuya e Shinjuku",tag:"risparmio",b:["Gli alloggi nelle zone centrali di Tokyo come Shibuya e Shinjuku sono molto cari.","Zone come Ueno e Asakusa sono collegate bene con la metro e fanno risparmiare parecchio."],n:"È già la nostra ipotesi per i primi 4 giorni a Tokyo (Asakusa o Ueno, vedi Alloggi). Resta aperta la zona candidata Shinjuku Sud: confrontare i prezzi reali."}]},
+ {t:"Soldi e pagamenti",s:"contanti e prelievi",items:[
+  {t:"Prelevare agli ATM dei 7-Eleven",tag:"commissioni basse",b:["Prelevare agli sportelli ATM dei 7-Eleven: le commissioni sono bassissime."],n:"Controllare prima la commissione della propria banca e il limite di prelievo, e avere sempre un po’ di contanti in yen (vedi Documenti e ingresso)."}]},
+ {t:"Trasporti",s:"treni, metro, bagagli",items:[
+  {t:"Non comprare in automatico il JR Pass",tag:"fare i conti",b:["Verificare con il JR Fare Calculator, confrontando i prezzi delle singole tratte: spesso il JR Pass non conviene.","Nel nostro itinerario le tratte lunghe in shinkansen costano circa 54.650–56.370 ¥ a persona e il pass di 7 giorni (50.000 ¥) ne coprirebbe solo una parte: per ora il JR Pass non conviene. Dettagli nella sezione <a href=\"#trasporti\">Trasporti interni</a>.","Seconda fonte (trascrizione di un video): il Japan Rail Pass è diventato molto più caro; se l’itinerario prevede solo spostamenti tra Tokyo e Osaka, conviene prendere i singoli biglietti dello shinkansen senza il pass."],n:"Prezzi del pass e dei biglietti possono cambiare entro il 2027: rifare il confronto vicino alla partenza."},
+  {t:"Niente biglietti singoli della metro: Tokyo Subway Ticket",tag:"da 800 ¥ (4,60 €)",b:["Il Tokyo Subway Ticket è illimitato su Tokyo Metro e Toei, nelle versioni da 24, 48 e 72 ore.","Prezzo: da 800 ¥ (circa 4,60 €) per 24 ore; il 72 ore costa 1.500 ¥ (circa 8,60 €).","Si compra con il passaporto negli uffici turistici o nelle macchinette.","Seconda fonte (trascrizione di un video): consigliano l’abbonamento da 72 ore a circa 9 €, molto più conveniente delle singole corse. Coincide con il dato del carosello (1.500 ¥, circa 8,60 €)."],n:"Nel budget usiamo una carta IC (circa 1.000 ¥ a persona al giorno). Da valutare se il Subway Ticket conviene nei giorni di molti spostamenti a Tokyo, e che prezzi e punti vendita siano ancora questi nel 2027."},
+  {t:"Valigie sullo shinkansen: limite di 160 cm",tag:"160 cm",b:["Il limite è di 160 cm come somma dei tre lati. Oltre questa misura bisogna prenotare lo spazio bagagli extra."],n:"Controllare le misure delle nostre valigie (2 da 23 kg a testa) prima di prenotare i posti. Vedi anche Punti aperti, Trasporti interni."}]},
+ {t:"Cibo",s:"mangiare bene spendendo poco",items:[
+  {t:"Formula teishoku",tag:"circa 1.000 ¥ (6 €)",b:["Il teishoku è un menu fisso tradizionale, di solito a circa 1.000 ¥ (circa 6 €)."],n:"Allergia di D: molti teishoku includono pesce, zuppa di miso (dashi) e talvolta frutti di mare o crostacei fritti. Mostrare la tessera allergie (sezione Partecipanti) e chiedere prima di ordinare."},
+  {t:"Yokochō: i vicoli dei localini minuscoli",tag:"cena serale",b:["Gli yokochō sono vicoli tradizionali strettissimi, illuminati solo dalle lanterne: dentro ci sono locali minuscoli, anche da 5–6 posti, dove ci si siede spalla a spalla con i giapponesi. Molti fanno yakitori (spiedini di pollo), ma i piatti sono tanti.","Anche senza mangiare vale la pena passeggiare: l’atmosfera è il bello. Nei locali più piccoli il bagno può essere in comune: ci si fa dare la chiave dal proprietario.","Non confonderli con Golden Gai a Shinjuku, che è fatto soprattutto di baretti e non di ristorantini.","Nei più turistici, come Omoide Yokochō, il rapporto qualità-prezzo non è sempre buono.","Luoghi citati: Harmonica Yokochō (Kichijōji), Nonbei Yokochō (Shibuya), Yurakucho sotto la ferrovia vicino a Ginza, Ebisu, Oimachi e Omoide: sono in <a href=\"#attrazioni\">Attrazioni</a>, Tokyo, da collocare."],n:"Allergia di D: yakitori di solito va bene, ma molti locali servono anche frutti di mare, conchiglie o brodi di pesce: mostrare la tessera allergie (sezione Partecipanti). Posti pochi: andare presto o di sera senza fretta. Orari e prezzi non indicati nel video."},
+  {t:"Supermercati dopo le 19: gastronomia scontata",tag:"sconti serali",b:["Dopo le 19 i supermercati applicano sconti ai prodotti di gastronomia della giornata."],n:"Fonte: l’utente (15/12/2026). Orario e entità dello sconto variano da negozio a negozio. Allergia di D: controllare gli ingredienti, la gastronomia può contenere gamberi o molluschi."},
+  {t:"Konbini dopo le 20:00: pasti scontati fino al 50%",tag:"sconti serali",b:["Nei konbini (7-Eleven, Lawson) dopo le 20:00 i pasti pronti vengono scontati fino al 50%."],n:"Allergia di D: bento, onigiri e panini possono contenere gamberi, molluschi o dashi. Leggere le etichette degli ingredienti o usare un traduttore sul telefono. Lo sconto serale non è garantito in ogni negozio."}]},
+ {t:"Kyoto",s:"etichetta e organizzazione",items:[
+  {t:"A Gion non inseguire le geiko e niente foto senza permesso",tag:"etichetta",b:["A Gion non inseguire le geiko e non fare foto senza permesso."],n:"Già nella scheda di Gion, in Attrazioni: nelle viuzze private ci sono multe."},
+  {t:"Kyoto in 3 zone, dormendo vicino a Kawaramachi",tag:"organizzazione",b:["Dividere i giorni per zona, così non si passa più tempo sui bus che nei templi.","Dormire vicino a Kawaramachi, al centro di tutto."],n:"Il confronto con il nostro piano è nell’<a href=\"#itinerario\">Itinerario</a>, la zona negli <a href=\"#alloggi\">Alloggi</a>."}]},
+ {t:"App utili",s:"da avere sul telefono",items:[
+  {t:"Visit Japan Web: controlli veloci in aeroporto",tag:"QR code",b:["Ci si registra prima di partire e si ottiene un QR code da mostrare all’arrivo, per velocizzare i controlli in aeroporto."],n:"Il video non fa il nome del sito: è con ogni probabilità Visit Japan Web, il sito ufficiale. Vedi <a href=\"#documenti\">Documenti e ingresso</a> (compilarlo prima di partire, scadenza 25/09/2027)."},
+  {t:"Dati internet: eSIM Holafly",tag:"dati illimitati",b:["Dal video: le SIM di Holafly danno internet con dati illimitati."],n:"Noi non possiamo usare le eSIM: i telefoni Android non le supportano, quindi abbiamo scelto 2 SIM fisiche travSIM (vedi Documenti e ingresso e Budget). Riportato solo come confronto; codici sconto del video non riportati."},
+  {t:"GetYourGuide: tour, ingressi e attrazioni",tag:"prenotazioni",b:["Dal video: con GetYourGuide hanno prenotato tour, ingressi e attrazioni in sconto."],n:"Tre esperienze trovate su questa piattaforma sono già in <a href=\"#esperienze\">Esperienze</a>, da valutare. Confrontare i prezzi con i siti ufficiali."},
+  {t:"SmartEX: biglietti dello shinkansen dall’app",tag:"si sale col telefono",b:["Si salta la fila alla biglietteria: il biglietto si prende nell’app e si sale con il telefono o con la carta IC.","Prenotando in anticipo costa un po’ meno. Registrarsi prima del viaggio."],n:"Già citata in <a href=\"#trasporti\">Trasporti interni</a> (tariffa Hayatoku 21, prenotare entro 07/09/2027). Fonte: video di un abitante di Kyoto, 15/12/2026."},
+  {t:"Kuli Kuli: traduzione di menu scritti a mano",tag:"traduttore",b:["L’app si chiama Kuli Kuli (nome confermato dall’utente, nel video suona come «Klikli»): legge menu scritti a mano, etichette e anche i menu dei locali più piccoli, mostrando il piatto con foto e ingredienti. Permette anche di conversare a voce.","Secondo il video Google Translate fa fatica con i menu scritti a mano."],n:"Allergia di D: utile per leggere gli ingredienti, ma non fidarsi solo della traduzione e mostrare comunque la tessera allergie (sezione Partecipanti)."},
+  {t:"Google Maps: guardare uscita, tipo di treno e binario",tag:"3 dettagli",b:["Sulla schermata del percorso controllare tre cose: l’uscita, il tipo di treno e il binario.","Se si salta il tipo di treno, un rapid può passare dritto senza fermarsi alla fermata voluta."]},
+  {t:"TableCheck: prenotare i ristoranti in inglese",tag:"ristoranti",b:["I ristoranti popolari si riempiono in fretta e molti vogliono una telefonata in giapponese. Alcuni sono su TableCheck: si sfoglia la mappa, si controlla il prezzo e si prenota in pochi tocchi, in inglese."],n:"Allergia di D: nelle note della prenotazione segnalare molluschi e crostacei (in inglese). Disponibilità e costi dei singoli locali da verificare."},
+  {t:"GO Taxi: tassista con tariffa e arrivo prima di salire",tag:"taxi",b:["Si imposta la destinazione in inglese e si vedono tariffa e tempo di arrivo prima di salire. Secondo il video è l’app taxi più usata dai giapponesi e funziona anche con carte straniere."],n:"Utile a fine giornata o con valigie, quando il bus non passa. Verificare che l’app accetti la nostra carta e l’assenza di costi extra."},
+  {t:"GuruWalk: tour guidati gratuiti",tag:"paghi quanto vuoi",b:["App e sito per i free walking tour: si paga quanto si vuole a fine visita, anche in inglese e in italiano.","Dettagli nell’argomento Tour (consiglio del carosello)."],n:"L’utente ha scritto «travel guru»: interpretato come GuruWalk, da confermare. Verificare i tour disponibili per le nostre date e città."},
+  {t:"MyMizu: fontanelle gratuite",tag:"acqua gratis",b:["Mappa delle fontanelle e dei distributori gratuiti d’acqua. In Giappone l’acqua è praticamente ovunque potabile e sicura."],n:"Si abbina al consiglio di portare la borraccia, nell’argomento Acqua."},
+  {t:"HappyCow: locali con opzioni vegetariane e vegane",tag:"mappa",b:["Mappa che riunisce i locali con opzioni vegetariane e vegane."],n:"Non è il nostro caso, ma può aiutare a trovare piatti senza pesce né frutti di mare: utile per l’allergia di D, da verificare caso per caso (i brodi possono contenere dashi di pesce)."},
+  {t:"App dell’assicurazione: assistenza H24",tag:"emergenze",b:["Dal video: un’app dell’assicurazione di viaggio (Eimondo, nel loro caso) per contattare la compagnia in caso di imprevisti e scrivere h24 al servizio medico."],n:"La nostra polizza è XCover (venduta da Turkish). Verificare se ha un’app o un contatto h24 per emergenze mediche e salvarlo sul telefono prima di partire. Vedi Voli, Assicurazione."}]},
+ {t:"Ryokan e onsen",s:"alloggio tradizionale",items:[
+  {t:"Dormire in un ryokan e fare onsen hopping",tag:"facoltativo",b:["I ryokan sono super tradizionali, con tatami e futon: si dorme per terra, ma meglio di tanti hotel.","La sera c’è la cena kaiseki con cibo tradizionale giapponese, la mattina una colazione tipica molto diversa dalla nostra.","In alcuni villaggi termali il ryokan dà una tessera per l’onsen hopping, e si gira in yukata (il kimono leggero) come fanno i giapponesi. Esempio dal video: Kinosaki Onsen, vedi <a href=\"#attrazioni\">Attrazioni</a>."],n:"Allergia di D: segnalare all’atto della prenotazione molluschi e crostacei, perché la cena kaiseki è a menu fisso. Prezzi dei ryokan non indicati nel video: spesso più alti dei business hotel, da confrontare con il budget. Per l’etichetta dell’onsen vedi Attrazioni, Hakone."}]},
+ {t:"Acqua",s:"bere gratis",items:[
+  {t:"Non comprare bottigliette d’acqua",tag:"gratis",b:["Nei ristoranti l’acqua è gratuita.","Portarsi una borraccia e riempirla invece di comprare le bottigliette."]}]},
+ {t:"Shopping",s:"tax-free",items:[
+  {t:"Shopping col passaporto: tax-free",tag:"da 5.000 ¥ (29 €)",b:["Con il passaporto si ha il tax-free: spesa minima 5.000 ¥ (circa 29 €), con il 10% di sconto alla cassa."],n:"Le regole e le soglie del tax-free potrebbero cambiare entro il 2027: ricontrollarle in estate 2027. Portare sempre il passaporto con sé quando si fanno acquisti."}]},
+ {t:"Tour",s:"visite guidate gratuite",items:[
+  {t:"Free walking tour (GuruWalk)",tag:"paghi quanto vuoi",b:["Con i free walking tour, per esempio su <a href=\"https://www.guruwalk.com\" target=\"_blank\" rel=\"noopener\">GuruWalk &#8599;</a>, si paga quanto si vuole a fine visita.","Ci sono tour anche in inglese e in italiano."],n:"Verificare la disponibilità per le nostre date e le città dell’itinerario. Per le esperienze a pagamento vedi la sezione Esperienze."}]},
+ {t:"Periodo",s:"quando andare",items:[
+  {t:"Evitare l’alta stagione",tag:"ottobre va bene",b:["Evitare l’alta stagione: la fioritura dei ciliegi e la Golden Week.","Ottobre è un buon periodo, ed è già quello scelto per il nostro viaggio."],n:"Nel nostro viaggio c’è il weekend lungo del 9–11/10 (festa dell’11/10): più folla e prezzi più alti. Vedi più sotto Clima e stagione a ottobre."}]}
+];
+function viewConsigli(){
+  var ALL=CONS.concat(INFO);var n=0;ALL.forEach(function(g){n+=g.items.length});
+  return head("Per spendere meno e muoversi meglio","Consigli utili",n+" note per argomento: i consigli del carosello «Ma il Giappone è troppo costoso» (post social, salvato il 15/12/2026). Sono riportati come detti dalla fonte; le note «Da verificare» sono mie. Clima, stagione e sicurezza vengono da fonti web, dalla guida cartacea e dal video TikTok salvato nei Link utili: le cifre del clima sono medie, non previsioni per il 2027, e le date di eventi e feste vanno ricontrollate in estate 2027. Prezzi in yen con l’equivalente in euro a circa 174 ¥ per 1 €.")+
+   ALL.map(function(g){
+    return '<details open><summary><div class="sum-main"><span class="sum-title">'+g.t+'</span><span class="sum-tags"><span class="tag t-todo">'+g.s+'</span></span></div><span class="prog">'+g.items.length+(g.items.length===1?" consiglio":" consigli")+'</span></summary><div class="dbody">'+
+     g.items.map(function(x){
+      return '<details><summary><div class="sum-main"><span class="sum-title">'+x.t+'</span><span class="sum-tags"><span class="tag t-alt">'+(x.tag||x.s)+'</span></span></div></summary><div class="dbody"><ul style="margin:0 0 10px;padding-left:1.1rem">'+x.b.map(function(b){return '<li style="margin-bottom:6px">'+b+'</li>'}).join("")+'</ul>'+(x.n?'<div style="font-size:.92rem;color:var(--muted)"><b>Da verificare:</b> '+x.n+'</div>':"")+(x.f?'<div style="font-size:.85rem;color:var(--muted)">Fonti: '+x.f.map(function(f){return f[1]?'<a href="'+f[1]+'" target="_blank" rel="noopener">'+f[0]+' &#8599;</a>':f[0]}).join(" &#183; ")+'</div>':"")+'</div></details>'}).join("")+'</div></details>'}).join("")+
+   '<p style="color:var(--muted);margin-top:14px">Vedi anche <a href="#link-utili">Link utili</a> e <a href="#trasporti">Trasporti interni</a>.</p>';
+}
+var VIEWS={consigli:viewConsigli,panoramica:viewPanoramica,"punti-aperti":viewPunti,voli:viewVoli,alloggi:viewAlloggi,itinerario:viewItinerario,attrazioni:viewAttrazioni,trasporti:viewTrasporti,budget:viewBudget,cambio:viewCambio,documenti:viewDocumenti,scadenze:viewScadenze,"link-utili":viewLink,info:viewInfo,esperienze:viewEsperienze,partecipanti:viewPartecipanti};
+function titleOf(r){if(r.v==="giorno")return "Giorno "+r.day+" · "+DAYS[r.day].d;for(var i=0;i<SECTIONS.length;i++)if(SECTIONS[i].id===r.v)return SECTIONS[i].t;return "Giappone 2027"}
+function render(){
+  var r=routeOf();
+  var html=r.v==="giorno"?viewGiorno(r.day):r.v==="attrazioni"?viewAttrazioni(r.open):VIEWS[r.v]();
+  mainEl.innerHTML='<div class="view">'+html+'<footer class="note">Piano aggiornato al 16/12/2026.</footer></div>';
+  buildNav(r.v,r.day);
+  if(r.v==="cambio")initCambio();attUI(r.v==="attrazioni");
+  $("#topTitle").textContent=titleOf(r);
+  document.title=titleOf(r)+" · Viaggio in Giappone 2027";
+  closeMenu();
+  if(r.open){var el=document.getElementById("att-"+r.open);if(el){el.open=true;setTimeout(function(){el.scrollIntoView({block:"center"})},30)}}
+  else window.scrollTo(0,0);
+  var act=$(".daybar a.on");if(act&&act.scrollIntoView)act.scrollIntoView({inline:"center",block:"nearest"});
+}
+function closeMenu(){sideEl.classList.remove("open");scrim.classList.remove("open");menuBtn.setAttribute("aria-expanded","false")}
+menuBtn.addEventListener("click",function(){var o=!sideEl.classList.contains("open");sideEl.classList.toggle("open",o);scrim.classList.toggle("open",o);menuBtn.setAttribute("aria-expanded",String(o))});
+scrim.addEventListener("click",closeMenu);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu()});
+mainEl.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".chip");if(b&&b.getAttribute("data-ef")){expFilter=b.getAttribute("data-ef");var y2=window.scrollY;mainEl.querySelector(".view").outerHTML='<div class="view">'+viewEsperienze()+'</div>';window.scrollTo(0,y2);return}if(b){var df=b.getAttribute("data-f"),dt=b.getAttribute("data-t");if(df==="tutte")attCities=[];else if(df){var i=attCities.indexOf(df);if(i<0)attCities.push(df);else attCities.splice(i,1)}if(dt){var j=attTags.indexOf(dt);if(j<0)attTags.push(dt);else attTags.splice(j,1)}if(b.getAttribute("data-clear")){attCities=[];attTags=[];attQ=""}attRefresh(true)}});
+(function(){var d=document.createElement("div");d.innerHTML='<button type="button" id="fab" class="fab" style="display:none" aria-haspopup="dialog">Filtri</button><div class="fscrim" id="fscrim"></div><aside class="fpanel" id="fpanel" role="dialog" aria-modal="true" aria-label="Filtri delle attrazioni"><div class="fhead"><b>Filtri</b><button type="button" id="fclose" class="fx" aria-label="Chiudi i filtri">&#10005;</button></div><div class="fbody" id="fbody"></div><div class="ffoot"><button type="button" class="btn" id="freset">Azzera</button><button type="button" class="btn fgo" id="fshow">Mostra</button></div></aside>';while(d.firstChild)document.body.appendChild(d.firstChild);
+  var s=document.createElement("style");s.textContent=".fab{position:fixed;right:16px;bottom:16px;z-index:50;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.3);cursor:pointer}.fscrim{position:fixed;inset:0;background:rgba(5,10,25,.5);z-index:60;display:none}.fscrim.open{display:block}.fpanel{position:fixed;z-index:70;background:var(--card);color:var(--ink);display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.4);visibility:hidden;transition:transform .22s ease,visibility .22s}.fpanel.open{visibility:visible;transform:none}@media (max-width:860px){.fpanel{left:0;right:0;bottom:0;top:6vh;border-radius:18px 18px 0 0;transform:translateY(105%)}}@media (min-width:861px){.fpanel{top:0;bottom:0;right:0;width:min(440px,92vw);transform:translateX(105%)}}.fhead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--display);font-size:1.15rem}.fx{border:0;background:var(--soft);color:var(--ink);width:44px;height:44px;border-radius:12px;font-size:1.1rem;cursor:pointer}.fbody{flex:1;overflow-y:auto;padding:14px 16px;-webkit-overflow-scrolling:touch}.ffoot{display:flex;gap:10px;padding:12px 16px;border-top:1px solid var(--line)}.fgo{flex:1;justify-content:center;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);cursor:pointer}#attsum{scroll-margin-top:72px}@media (prefers-reduced-motion:reduce){.fpanel{transition:none}}";document.head.appendChild(s)})();
+function attOpen(o){var p=$("#fpanel"),sc=$("#fscrim");if(!p)return;if(!o&&!p.classList.contains("open"))return;p.classList.toggle("open",o);sc.classList.toggle("open",o);document.body.style.overflow=o?"hidden":"";
+  if(o){$("#fbody").innerHTML=ATTP;attBtns();$("#fclose").focus()}else{var a=$("#attsum");if(a&&a.scrollIntoView)a.scrollIntoView({block:"start"})}}
+function attUI(on){var f=$("#fab");if(f)f.style.display=on?"block":"none";if(on)attBtns();else{var p=$("#fpanel");if(p){p.classList.remove("open");$("#fscrim").classList.remove("open");document.body.style.overflow=""}}}
+document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)return;
+  if(t.closest("#fab")){attOpen(true);return}
+  if(t.closest("#fclose")||t.closest("#fshow")||t.id==="fscrim"){attOpen(false);return}
+  if(t.closest("#freset")){attCities=[];attTags=[];attQ="";attRefresh(true);return}
+  var b=t.closest("#fpanel .chip");if(b){var df=b.getAttribute("data-f"),dt=b.getAttribute("data-t");if(df==="tutte")attCities=[];else if(df){var i=attCities.indexOf(df);if(i<0)attCities.push(df);else attCities.splice(i,1)}if(dt){var j=attTags.indexOf(dt);if(j<0)attTags.push(dt);else attTags.splice(j,1)}if(b.getAttribute("data-clear")){attCities=[];attTags=[];attQ=""}attRefresh(true)}});
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="attq"){attQ=e.target.value;attRefresh(false)}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")attOpen(false)});
+window.addEventListener("hashchange",render);
+(function foot(){var dep=daysTo("2027-09-29");$("#sideFoot").innerHTML=(dep>0?'<b>'+dep+'</b> giorni alla partenza<br>':"")+'Volo Turkish Airlines, 2.896,86 € in due'})();
+var st=document.createElement("style");st.textContent=".visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}";document.head.appendChild(st);
+render();
+</script>
+</body>
+</html>
