@@ -449,7 +449,8 @@ var XTRA={
 };
 ["tsite","hacienda","tsukiji","yamacho","hongwanji","roppongihills","midtown","setagaya","gotokuji","shoin","yoyogi","gyoza","jangara","maisen","initial"].forEach(function(k){UNPL[k]=1});
 var IMG={kotoku:"https://www.kotoku-in.jp/img/ogp.jpg",funivia:"https://www.hakonenavi.jp/international/resources/en/ogp.jpg",ashi:"https://www.hakonenavi.jp/international/resources/en/ogp.jpg",kiyomizu:"https://www.kiyomizudera.or.jp/en/img/common/ogp/ogp.jpg",todaiji:"https://www.todaiji.or.jp/wp-content/uploads/2022/05/daibutsuden00.jpg",osakajo:"https://www.osakacastle.net/sns.jpg",himeji:"https://www.himejicastle.jp/ogp.png",mori:"https://www.mori.art.museum/common/img/share.png",suntory:"https://www.suntory.com/sma/ogp/sma1.png",teamlab:"https://assets.team-lab.com/b5EBo9Uo-OK6SM09ZTkEZQ/0af98ae3-b58d-4116-95e8-296cce61a300/width=1200,format=jpeg",tsukiji:"https://www.tsukiji.or.jp/assets/images/ogp.jpg?210212",midtown:"https://en.tokyo-midtown.com/assets/images/ogp.png",gotokuji:"https://gotokuji.jp/img/ogp.jpg"};
-var AT={};ATT.forEach(function(a){a.tags=(TAGS[a.id]||KIND[a.id]||"altro").split(",");a.kind=a.tags[0];a.unpl=!!UNPL[a.id];var x=XTRA[a.id];if(x){if(x.ig)a.ig=x.ig;if(x.more)a.more=x.more;if(x.add)a.note=a.note+" "+x.add}a.img=IMG[a.id]||null;if(!a.img)a.tags.push("noimage");AT[a.id]=a});
+var WIKI={senso:"Sensō-ji",ueno:"Ueno Park",akiba:"Akihabara",meiji:"Meiji Shrine",harajuku:"Takeshita Street",shibuya:"Shibuya Crossing",shinjuku:"Shinjuku",yanaka:"Yanaka, Tokyo",shimokita:"Shimokitazawa",odaiba:"Odaiba",toshogu:"Tōshō-gū",kegon:"Kegon Falls",tsurugaoka:"Tsurugaoka Hachiman-gū",gion:"Gion, Kyoto",fushimi:"Fushimi Inari-taisha",bambu:"Arashiyama",tenryu:"Tenryū-ji",kinkaku:"Kinkaku-ji",ginkaku:"Ginkaku-ji",filosofo:"Philosopher's Path",nishiki:"Nishiki Market",naraparco:"Nara Park",doton:"Dōtonbori",kuromon:"Kuromon Ichiba Market",shinsekai:"Shinsekai",hiroshima:"Hiroshima Peace Memorial Park",miyajima:"Itsukushima Shrine",hamarikyu:"Hama-rikyu Gardens",imperiale:"Tokyo Imperial Palace",azabudai:"Azabudai Hills",toranomonh:"Toranomon Hills",tokyotower:"Tokyo Tower",shiba:"Shiba Park",omoide:"Omoide Yokochō",yurakucho:"Yūrakuchō",kinosaki:"Kinosaki Onsen",togetsukyo:"Togetsukyo Bridge",yasaka:"Yasaka Shrine",uji:"Uji, Kyoto",kamo:"Kamo River",pontocho:"Pontochō",hongwanji:"Tsukiji Hongan-ji",roppongihills:"Roppongi Hills",setagaya:"Tokyu Setagaya Line",shoin:"Shōin Shrine",yoyogi:"Yoyogi Park"};
+var AT={};ATT.forEach(function(a){a.tags=(TAGS[a.id]||KIND[a.id]||"altro").split(",");a.kind=a.tags[0];a.unpl=!!UNPL[a.id];var x=XTRA[a.id];if(x){if(x.ig)a.ig=x.ig;if(x.more)a.more=x.more;if(x.add)a.note=a.note+" "+x.add}a.img=IMG[a.id]||null;a.wiki=WIKI[a.id]||null;if(!a.img)a.tags.push("noimage");AT[a.id]=a});
 
 var OPEN=[
  {t:"Voli",items:[
@@ -1032,6 +1033,26 @@ document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)r
   var b=t.closest("#fpanel .chip");if(b){var df=b.getAttribute("data-f"),dt=b.getAttribute("data-t");if(df==="tutte")attCities=[];else if(df){var i=attCities.indexOf(df);if(i<0)attCities.push(df);else attCities.splice(i,1)}if(dt){var j=attTags.indexOf(dt);if(j<0)attTags.push(dt);else attTags.splice(j,1)}if(b.getAttribute("data-clear")){attCities=[];attTags=[];attQ=""}attRefresh(true)}});
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="attq"){attQ=e.target.value;attRefresh(false)}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")attOpen(false)});
+function wikiInit(){
+  var items=ATT.filter(function(a){return a.wiki&&!a.img});if(!items.length)return;
+  var chunks=[];for(var i=0;i<items.length;i+=40)chunks.push(items.slice(i,i+40));
+  Promise.all(chunks.map(function(ch){
+    var url="https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail&pithumbsize=800&redirects=1&format=json&origin=*&titles="+encodeURIComponent(ch.map(function(a){return a.wiki}).join("|"));
+    return fetch(url).then(function(r){return r.json()}).then(function(j){
+      var q=j.query||{},nm={},rd={},byT={},got=0;
+      (q.normalized||[]).forEach(function(n){nm[n.from]=n.to});(q.redirects||[]).forEach(function(n){rd[n.from]=n.to});
+      Object.keys(q.pages||{}).forEach(function(k){var p=q.pages[k];if(p.thumbnail)byT[p.title]=p.thumbnail.source});
+      ch.forEach(function(a){var t=a.wiki;t=nm[t]||t;t=rd[t]||t;if(byT[t]){a.img=byT[t];a.tags=a.tags.filter(function(x){return x!=="noimage"});got++}});
+      return got}).catch(function(){return 0})
+  })).then(function(r){
+    if(!r.some(function(n){return n>0}))return;
+    var m={};ATT.forEach(function(a){a.tags.forEach(function(t){m[t]=(m[t]||0)+1})});
+    ALLTAGS=Object.keys(m).sort(function(x,y){return x.localeCompare(y,"it")}).map(function(k){return [k,m[k]]});
+    var rt=routeOf().v;var p=$("#fpanel");
+    if(rt==="attrazioni"){if(!(p&&p.classList.contains("open")))attRefresh(true)}else if(rt==="giorno"){var y0=window.scrollY;render();window.scrollTo(0,y0)}
+  })
+}
+wikiInit();
 window.addEventListener("hashchange",render);
 (function foot(){var dep=daysTo("2027-09-29");$("#sideFoot").innerHTML=(dep>0?'<b>'+dep+'</b> giorni alla partenza<br>':"")+'Volo Turkish Airlines, 2.896,86 € in due'})();
 var st=document.createElement("style");st.textContent=".visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}";document.head.appendChild(st);
