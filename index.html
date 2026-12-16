@@ -449,7 +449,7 @@ var XTRA={
 };
 ["tsite","hacienda","tsukiji","yamacho","hongwanji","roppongihills","midtown","setagaya","gotokuji","shoin","yoyogi","gyoza","jangara","maisen","initial"].forEach(function(k){UNPL[k]=1});
 var IMG={kotoku:"https://www.kotoku-in.jp/img/ogp.jpg",funivia:"https://www.hakonenavi.jp/international/resources/en/ogp.jpg",ashi:"https://www.hakonenavi.jp/international/resources/en/ogp.jpg",kiyomizu:"https://www.kiyomizudera.or.jp/en/img/common/ogp/ogp.jpg",todaiji:"https://www.todaiji.or.jp/wp-content/uploads/2022/05/daibutsuden00.jpg",osakajo:"https://www.osakacastle.net/sns.jpg",himeji:"https://www.himejicastle.jp/ogp.png",mori:"https://www.mori.art.museum/common/img/share.png",suntory:"https://www.suntory.com/sma/ogp/sma1.png",teamlab:"https://assets.team-lab.com/b5EBo9Uo-OK6SM09ZTkEZQ/0af98ae3-b58d-4116-95e8-296cce61a300/width=1200,format=jpeg",tsukiji:"https://www.tsukiji.or.jp/assets/images/ogp.jpg?210212",midtown:"https://en.tokyo-midtown.com/assets/images/ogp.png",gotokuji:"https://gotokuji.jp/img/ogp.jpg"};
-var AT={};ATT.forEach(function(a){a.tags=(TAGS[a.id]||KIND[a.id]||"altro").split(",");a.kind=a.tags[0];a.unpl=!!UNPL[a.id];var x=XTRA[a.id];if(x){if(x.ig)a.ig=x.ig;if(x.more)a.more=x.more;if(x.add)a.note=a.note+" "+x.add}a.img=IMG[a.id]||null;AT[a.id]=a});
+var AT={};ATT.forEach(function(a){a.tags=(TAGS[a.id]||KIND[a.id]||"altro").split(",");a.kind=a.tags[0];a.unpl=!!UNPL[a.id];var x=XTRA[a.id];if(x){if(x.ig)a.ig=x.ig;if(x.more)a.more=x.more;if(x.add)a.note=a.note+" "+x.add}a.img=IMG[a.id]||null;if(!a.img)a.tags.push("noimage");AT[a.id]=a});
 
 var OPEN=[
  {t:"Voli",items:[
